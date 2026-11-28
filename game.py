@@ -32,6 +32,20 @@ def split_claims(text):
     return claims
 
 
+def clean_reply(text):
+    text = re.sub(r"^\w+:\s*", "", text.strip())
+    text = re.sub(r"\[[^\]]*\]|\*[^*]*\*", "", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+
+def parse_number(command, limit):
+    numbers = re.findall(r"\d+", command)
+    if len(numbers) != 1 or not 1 <= int(numbers[0]) <= limit:
+        return None
+    return int(numbers[0])
+
+
 def parse_objection(command, n_claims):
     numbers = re.findall(r"\d+", command)
     if len(numbers) != 2:
@@ -61,7 +75,7 @@ class Suspect:
         with torch.no_grad():
             out = self.model.generate(**inputs, max_new_tokens=150, do_sample=True, temperature=0.8)
         reply = self.tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
-        reply = re.sub(r"^\w+:\s*", "", reply)
+        reply = clean_reply(reply)
         self.history.append({"role": "assistant", "content": reply})
         return reply
 
@@ -84,6 +98,21 @@ def log(entry):
     entry["time"] = datetime.now().isoformat(timespec="seconds")
     with open(LOG_PATH, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def show_evidence(evidence):
+    print("\n--- Evidence ---")
+    for n, e in enumerate(evidence, 1):
+        print(f"  E{n}. {e['name']}: {e['detail']}")
+    print()
+
+
+def record_reply(name, reply, claims):
+    print(f"\n{name}: {reply}")
+    for c in split_claims(reply):
+        claims.append(c)
+        print(f"  [{len(claims)}] {c}")
+    print()
 
 
 def show_claims(claims):
@@ -112,7 +141,11 @@ def main():
     print("\n" + "=" * 60)
     print(case["intro"])
     print("=" * 60)
+    evidence = case.get("evidence", [])
+    show_evidence(evidence)
     print("Ask questions in plain text.")
+    print("  /evidence            show the evidence again")
+    print("  /present 3           confront the suspect with evidence E3")
     print("  /claims              list everything the suspect has said")
     print("  /objection 2 5       claim 2 and claim 5 contradict each other")
     print("  /quit                stop")
@@ -126,6 +159,20 @@ def main():
             break
         if command == "/claims":
             show_claims(claims)
+            continue
+        if command == "/evidence":
+            show_evidence(evidence)
+            continue
+        if command.startswith("/present"):
+            n = parse_number(command, len(evidence))
+            if n is None:
+                print(f"  Usage: /present <number>, evidence goes from 1 to {len(evidence)}")
+                continue
+            e = evidence[n - 1]
+            print(f"\n  You slide the {e['name']} across the table.")
+            note = (f"[Narrator: the detective shows you evidence. {e['name']}: {e['detail']} "
+                    f"React to it in character and try to explain it away.]")
+            record_reply(name, suspect.say(note), claims)
             continue
 
         if command.startswith("/objection"):
@@ -171,13 +218,7 @@ def main():
             print(f"\n{name}: {suspect.say(note)}\n")
             continue
 
-        reply = suspect.say(command)
-        new = split_claims(reply)
-        print(f"\n{name}: {reply}")
-        for c in new:
-            claims.append(c)
-            print(f"  [{len(claims)}] {c}")
-        print()
+        record_reply(name, suspect.say(command), claims)
 
     log({"type": "game_end", "strikes": strikes, "mistakes": mistakes, "claims": claims})
 
