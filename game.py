@@ -21,6 +21,9 @@ REWRITE_PROMPT = """Rewrite each statement so it can be understood on its own, w
 
 Replace vague words like he, she, him, it, they, that, there, the area, the name, that guy, the truck
 with the exact person, place, thing or time they refer to, using the conversation below.
+If a statement answers a question about a specific time, place or person, add that time, place or person
+to the statement (for example "I was doing my rounds" answering "where were you at 01:00?" becomes
+"I was doing my rounds at 01:00").
 Keep the speaker's "I". Do not add new facts, do not change the meaning, do not correct lies.
 If a statement is already clear on its own, copy it unchanged.
 
@@ -74,11 +77,13 @@ def parse_numbered_lines(text, n):
     return [lines[i] for i in range(1, n + 1)]
 
 
-def parse_number(command, limit):
-    numbers = re.findall(r"\d+", command)
-    if len(numbers) != 1 or not 1 <= int(numbers[0]) <= limit:
+def parse_numbers(command, limit):
+    numbers = [int(n) for n in re.findall(r"\d+", command)]
+    if not 1 <= len(numbers) <= 2 or len(set(numbers)) != len(numbers):
         return None
-    return int(numbers[0])
+    if not all(1 <= n <= limit for n in numbers):
+        return None
+    return numbers
 
 
 def parse_objection(command, n_claims, n_evidence):
@@ -129,9 +134,17 @@ class Suspect:
                 top_p=None, top_k=None)
         return self.tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
-    def say(self, message):
+    def say(self, message, max_new_tokens=150):
         self.history.append({"role": "user", "content": message})
-        reply = clean_reply(self._generate(self.history, temperature=0.8, max_new_tokens=150))
+        reply = ""
+        for _ in range(2):
+            raw = self._generate(self.history, temperature=0.8, max_new_tokens=max_new_tokens)
+            reply = clean_reply(raw)
+            if reply:
+                break
+        if not reply:
+            reply = re.sub(r"\*[^*]*\*", "", raw)
+            reply = re.sub(r"\s+", " ", reply.replace("[", "").replace("]", "")).strip()
         self.history.append({"role": "assistant", "content": reply})
         return reply
 
@@ -193,7 +206,8 @@ class Game:
     def __init__(self, case):
         self.case = case
         self.name = case["name"]
-        self.evidence = case.get("evidence", [])
+        self.evidence = list(case.get("evidence", []))
+        self.connections = [dict(c) for c in case.get("connections", [])]
         self.suspect = Suspect(case)
         self.detector = Detector()
         self.claims = []
@@ -229,15 +243,36 @@ class Game:
         self.handle_reply(self.suspect.say(question), f"Detective: {question}")
 
     def present(self, command):
-        n = parse_number(command, len(self.evidence))
-        if n is None:
-            print(f"  Usage: /present <number>, evidence goes from 1 to {len(self.evidence)}")
+        numbers = parse_numbers(command, len(self.evidence))
+        if numbers is None:
+            print(f"  Usage: /present 3 (one piece) or /present 4 6 (two pieces together), "
+                  f"evidence goes from 1 to {len(self.evidence)}")
             return
-        e = self.evidence[n - 1]
-        print(f"\n  You slide the {e['name']} across the table.")
-        note = (f"[Narrator: the detective shows you evidence. {e['name']}: {e['detail']} "
-                f"React to it in character and try to explain it away.]")
-        self.handle_reply(self.suspect.say(note), f"Detective shows evidence. {e['name']}: {e['detail']}")
+        shown = [self.evidence[n - 1] for n in numbers]
+        print(f"\n  You slide the {' and the '.join(e['name'] for e in shown)} across the table.")
+        described = " ".join(f"{e['name']}: {e['detail']}" for e in shown)
+        cause = f"Detective shows evidence. {described}"
+
+        found = self.find_connection(numbers)
+        if found:
+            self.evidence.append(found)
+            print(f"\n  CONNECTION FOUND. New evidence E{len(self.evidence)}. {found['name']}: {found['detail']}")
+            note = (f"[Narrator: the detective puts two pieces of evidence together. {described} "
+                    f"The detective concludes: {found['detail']} React to it in character and try to explain it away.]")
+            cause += f" The detective concludes: {found['detail']}"
+        else:
+            note = (f"[Narrator: the detective shows you evidence. {described} "
+                    f"React to it in character and try to explain it away.]")
+        self.handle_reply(self.suspect.say(note), cause)
+
+    def find_connection(self, numbers):
+        if len(numbers) != 2:
+            return None
+        for c in self.connections:
+            if set(c["evidence"]) == set(numbers) and not c.get("found"):
+                c["found"] = True
+                return {"name": c["name"], "detail": c["detail"], "fact": c["fact"]}
+        return None
 
     def object(self, command):
         """Returns True when the game is over."""
@@ -272,8 +307,9 @@ class Game:
 
         if self.strikes >= STRIKES_TO_WIN:
             note = (f"[Narrator: you are broken. Confess now, in character, in 3 to 5 sentences. "
+                    f"Speak only the words you say out loud, no brackets or stage directions. "
                     f"Tell exactly this truth and nothing invented: {self.case['truth']}]")
-            print(f"\n{self.name}: {self.suspect.say(note)}")
+            print(f"\n{self.name}: {self.suspect.say(note, max_new_tokens=300)}")
             print("\n*** CASE CLOSED. You broke the suspect. ***")
             return True
         if self.mistakes >= MISTAKES_TO_LOSE:
@@ -293,6 +329,7 @@ class Game:
         print("Ask questions in plain text.")
         print("  /evidence            show the evidence again")
         print("  /present 3           confront the suspect with evidence E3")
+        print("  /present 4 6         show two pieces together, maybe they connect")
         print("  /claims              list everything the suspect has said")
         print("  /objection 2 5       claim 2 and claim 5 contradict each other")
         print("  /objection E3 5      evidence E3 contradicts claim 5")

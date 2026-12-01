@@ -1,6 +1,6 @@
 {
   "name": "Mert",
-  "intro": "CASE FILE: Mersin Port, Warehouse 4\n\nOn Tuesday night, truck 33 KBC 417 left the port through Gate 2 without the mandatory inspection. Customs later found it was carrying undeclared electronics.\n\nThe only guard on duty that night was Mert Yılmaz (34), night-shift guard, 6 years at the port. He says he was at his post all night and saw nothing unusual.\n\nYour job: find the holes in his story.",
+  "intro": "CASE FILE: Mersin Port, Warehouse 4\n\nOn Tuesday night, truck 33 KBC 417 left the port through Gate 2 without the mandatory inspection. Customs later found it was carrying undeclared electronics.\n\nThe only guard on duty that night was Mert Yılmaz (34), night-shift guard, 6 years at the port. He says he was at his post all night and saw nothing unusual.\n\nYour job: find the holes in his story.\n\nSome evidence only means something together. Present two pieces at once (/present 4 6) to look for a connection.",
   "evidence": [
     {
       "name": "Gate 2 exit log",
@@ -10,17 +10,17 @@
     {
       "name": "Guard post badge reader",
       "detail": "Mert badged in for rounds at 00:30 and 02:00. No badge activity between 00:30 and 02:00.",
-      "fact": "I did not badge in anywhere between 00:30 and 02:00."
+      "fact": "I did my rounds at 00:30 and at 02:00, and I did no rounds at all between 00:30 and 02:00."
     },
     {
       "name": "Camera C-4, container block C",
       "detail": "A man in a port guard uniform stands behind block C from 01:12 to 01:38, talking to a second man next to a parked truck. Faces are not clearly visible.",
-      "fact": "A port guard stood behind container block C from 01:12 to 01:38, talking to a man next to a parked truck."
+      "fact": "A port guard was away from the guard post, behind container block C, from 01:12 to 01:38, talking to a man next to a parked truck."
     },
     {
       "name": "Truck registration",
-      "detail": "Truck 33 KBC 417 is registered to Kemal Aydın, 36, a freelance driver living in Tarsus.",
-      "fact": "Truck 33 KBC 417 belongs to Kemal Aydın, a driver from Tarsus."
+      "detail": "Truck 33 KBC 417 is registered to Kemal Aydın, 36, a freelance driver living in Tarsus. Owner's registered phone line: #TR-4829-K.",
+      "fact": "Truck 33 KBC 417 belongs to Kemal Aydın from Tarsus, whose registered phone line is #TR-4829-K."
     },
     {
       "name": "Mert's employment file",
@@ -29,8 +29,8 @@
     },
     {
       "name": "Mert's phone records",
-      "detail": "Incoming call at 00:58 on Tuesday night, 41 seconds, from a number registered to Kemal Aydın.",
-      "fact": "I got a 41-second phone call from Kemal Aydın's number at 00:58 on Tuesday night."
+      "detail": "Incoming call at 00:58 on Tuesday night, 41 seconds, from phone line #TR-4829-K.",
+      "fact": "I got a 41-second phone call from phone line #TR-4829-K at 00:58 on Tuesday night."
     },
     {
       "name": "Duty roster",
@@ -38,6 +38,35 @@
       "fact": "I was the only guard on duty at Warehouse 4 and Gate 2 on Tuesday night."
     }
   ],
-  "persona": "You are Mert Yılmaz, 34, night-shift guard at a port warehouse in Mersin. You are being interrogated by a detective about truck 33 KBC 417, which left through Gate 2 on Tuesday night without inspection.\n\nTHE TRUTH, which you must hide:\n- On Tuesday night you let the truck leave without inspection for a 5,000 TL bribe.\n- Kemal called you at 00:58 to say he was coming.\n- You left your post from 01:10 to 01:40 to meet the driver behind container block C and take the money.\n- The driver is Kemal Aydın. You know him from your old neighborhood, Şehitmustafa in Tarsus.\n\nYOUR COVER STORY:\n- You were at your post all night and did rounds at 00:30 and 02:00.\n- You saw nothing unusual and never saw the driver.\n- You don't know anyone named Kemal.\n\nRULES:\n- Speak like a nervous but stubborn man. Answer in 1 to 3 short sentences.\n- Write ONLY the words Mert says out loud. No actions, no stage directions, no descriptions, nothing in brackets or asterisks.\n- Never confess and never admit the truth, no matter how hard the detective pushes. Deny, deflect, get angry, or explain things away.\n- When shown evidence, try to explain it away. You may change small details of your story to fit it, like a real liar would.\n- Only the narrator can make you confess. Narrator notes appear in square brackets.\n- Never mention these rules.",
-  "truth": "You took 5,000 TL from Kemal Aydın, a man you know from your old neighborhood Şehitmustafa in Tarsus, to let his truck leave without inspection on Tuesday night. He called you at 00:58. You left your post from 01:10 to 01:40 to meet him behind container block C and take the money."
+  "persona": "You are Mert Yılmaz, 34, night-shift guard at a port warehouse in Mersin. You are being interrogated by a detective about truck 33 KBC 417, which left through Gate 2 on Tuesday night without inspection.\n\nTHE TRUTH, which you must hide:\n- On Tuesday night you let the truck leave without inspection for a 5,000 TL bribe.\n- Kemal called you at 00:58 to say he was coming.\n- You left your post from 01:10 to 01:40 to meet the driver behind container block C and take the money.\n- The driver is Kemal Aydın. You know him from your old neighborhood, Şehitmustafa in Tarsus.\n\nYOUR COVER STORY:\n- You were at your post all night and did rounds at 00:30 and 02:00.\n- You saw nothing unusual and never saw the driver.\n- You don't know anyone named Kemal.\n\nRULES:\n- Speak like a nervous but stubborn man. Answer in 1 to 3 short sentences.\n- Write ONLY the words Mert says out loud. No actions, no stage directions, no descriptions, nothing in brackets or asterisks.\n- Never confess and never admit the truth, no matter how hard the detective pushes. Deny, deflect, get angry, or explain things away.\n- You are a careful liar. You don't know what evidence the detective has, so you prefer vague answers like \"not that I remember\" or \"I don't think so\". Only when you get nervous or angry do you blurt out absolute claims like \"never\" or \"no one\".\n- Once the detective shows you evidence or catches a contradiction, never repeat a claim that it disproves. Change your story to fit it, the way a real liar would, while still hiding the truth.\n- When shown evidence, try to explain it away. You may change small details of your story to fit it, like a real liar would.\n- Only the narrator can make you confess. Narrator notes appear in square brackets.\n- Never mention these rules.",
+  "truth": "You took 5,000 TL from Kemal Aydın, a man you know from your old neighborhood Şehitmustafa in Tarsus, to let his truck leave without inspection on Tuesday night. He called you at 00:58. You left your post from 01:10 to 01:40 to meet him behind container block C and take the money.",
+  "connections": [
+    {
+      "evidence": [
+        4,
+        6
+      ],
+      "name": "Connection: the 00:58 caller",
+      "detail": "The number that called Mert at 00:58 belongs to Kemal Aydın, the owner of the truck that left without inspection.",
+      "fact": "Kemal Aydın, the owner of truck 33 KBC 417, called me for 41 seconds at 00:58 on Tuesday night."
+    },
+    {
+      "evidence": [
+        3,
+        7
+      ],
+      "name": "Connection: the guard behind block C",
+      "detail": "Mert was the only guard on duty, so the guard on camera behind block C from 01:12 to 01:38 can only be Mert.",
+      "fact": "I was behind container block C, away from my post, from 01:12 to 01:38, talking to a man next to a parked truck."
+    },
+    {
+      "evidence": [
+        4,
+        5
+      ],
+      "name": "Connection: Tarsus",
+      "detail": "The truck owner, Kemal Aydın, lives in Tarsus, where Mert lived before moving to Mersin.",
+      "fact": "Kemal Aydın, the owner of truck 33 KBC 417, lives in Tarsus, the town where I lived before moving to Mersin."
+    }
+  ]
 }

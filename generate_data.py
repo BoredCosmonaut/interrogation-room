@@ -173,21 +173,24 @@ def split_templates(templates):
     return splits
 
 
-LLM_PAIRS_PATH = os.path.join(DATA_DIR, "llm_pairs.jsonl")
+LLM_PAIR_FILES = [
+    ("llm", os.path.join(DATA_DIR, "llm_pairs.jsonl")),
+    ("ev", os.path.join(DATA_DIR, "llm_evidence_pairs.jsonl")),
+]
 
 
-def load_llm_pairs():
+def load_llm_pairs(prefix, path):
     splits = {"train": [], "val": [], "test": []}
-    if not os.path.exists(LLM_PAIRS_PATH):
+    if not os.path.exists(path):
         return splits
-    with open(LLM_PAIRS_PATH, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         rows = [json.loads(l) for l in f if l.strip()]
     for r in rows:
-        bucket = random.Random(r["scenario"]).random()
+        bucket = random.Random(f"{prefix}-{r['scenario']}").random()
         split = "train" if bucket < 0.8 else "val" if bucket < 0.9 else "test"
         label = 1 if r["label"] == "lie" else 0
-        splits[split].append(make_example(r["a"], r["b"], label, "llm", f"llm_{r['label']}"))
-    print(f"Using {len(rows)} LLM pairs from {LLM_PAIRS_PATH}")
+        splits[split].append(make_example(r["a"], r["b"], label, prefix, f"{prefix}_{r['label']}"))
+    print(f"Using {len(rows)} pairs from {path}")
     return splits
 
 
@@ -266,10 +269,12 @@ def main():
     out_dir = DATA_DIR
     os.makedirs(out_dir, exist_ok=True)
     splits = split_templates(load_templates())
-    llm = load_llm_pairs()
+    loaded = [load_llm_pairs(prefix, path) for prefix, path in LLM_PAIR_FILES]
 
     for split in ["train", "val", "test"]:
-        examples = balance(make_pairs(split, splits[split])) + balance(llm[split])
+        examples = balance(make_pairs(split, splits[split]))
+        for llm in loaded:
+            examples += balance(llm[split])
         random.shuffle(examples)
         save_jsonl(examples, os.path.join(out_dir, f"{split}.jsonl"))
 

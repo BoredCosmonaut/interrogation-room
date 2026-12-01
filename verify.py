@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import sys
 
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
@@ -8,8 +9,10 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 BATCH_SIZE = 16
 
 DATA_DIR = "data"
-PAIRS_PATH = os.path.join(DATA_DIR, "llm_pairs.jsonl")
-PAIRS_RAW = os.path.join(DATA_DIR, "llm_pairs.raw.jsonl")
+PAIR_FILES = [
+    ("statements", os.path.join(DATA_DIR, "llm_pairs.jsonl"), os.path.join(DATA_DIR, "llm_pairs.raw.jsonl")),
+    ("evidence", os.path.join(DATA_DIR, "llm_evidence_pairs.jsonl"), os.path.join(DATA_DIR, "llm_evidence_pairs.raw.jsonl")),
+]
 TEMPLATES_PATH = os.path.join(DATA_DIR, "templates_augmented.json")
 TEMPLATES_RAW = os.path.join(DATA_DIR, "templates_augmented.raw.json")
 
@@ -33,6 +36,21 @@ Answer YES only if ALL of these are true:
 - A and B cannot both be true, or B shows the suspect knows something that A denied knowing.
 
 Answer NO if B is a question, hearsay ("I heard", "someone told me"), a guess about other people, an extra detail that fits with A, or anything that could still be true together with A.
+
+Answer with one word: YES or NO."""
+
+EV_JUDGE_PROMPT = """You are checking labels for a lie-detection dataset.
+
+Fact A is established by evidence (records, cameras, logs). Statement B was said by a suspect in an interrogation.
+
+A (fact): "{a}"
+B (suspect): "{b}"
+
+Answer YES only if B cannot be true when A is true.
+
+Answer NO if B is a question, a vague answer ("not that I remember"), hearsay, about a different time or thing,
+an explanation of A, or anything that could still be true together with A.
+Mentioning the same person, place or object as A is NOT enough for YES.
 
 Answer with one word: YES or NO."""
 
@@ -64,12 +82,12 @@ def load_model():
     return tok, model, yes_id, no_id
 
 
-def judge(tok, model, yes_id, no_id, pairs):
+def judge(tok, model, yes_id, no_id, pairs, template=JUDGE_PROMPT):
     verdicts = []
     for i in range(0, len(pairs), BATCH_SIZE):
         chunk = pairs[i:i + BATCH_SIZE]
         texts = [tok.apply_chat_template(
-            [{"role": "user", "content": JUDGE_PROMPT.format(a=a, b=b)}],
+            [{"role": "user", "content": template.format(a=a, b=b)}],
             tokenize=False, add_generation_prompt=True) for a, b in chunk]
         inputs = tok(texts, return_tensors="pt", padding=True).to(model.device)
         with torch.no_grad():
@@ -86,19 +104,21 @@ def backup(path, raw_path):
         print(f"Backed up {path} -> {raw_path}")
 
 
-def verify_pairs(tok, model, yes_id, no_id):
-    if not os.path.exists(PAIRS_PATH):
-        print(f"No {PAIRS_PATH}, skipping pairs")
+def verify_pairs(tok, model, yes_id, no_id, kind, path, raw_path):
+    if not os.path.exists(path):
+        print(f"No {path}, skipping {kind} pairs")
         return
-    backup(PAIRS_PATH, PAIRS_RAW)
-    with open(PAIRS_RAW, encoding="utf-8") as f:
+    backup(path, raw_path)
+    with open(raw_path, encoding="utf-8") as f:
         rows = [json.loads(l) for l in f if l.strip()]
 
-    print(f"\nVerifying {len(rows)} LLM pairs")
-    verdicts = judge(tok, model, yes_id, no_id, [(r["a"], r["b"]) for r in rows])
+    template = EV_JUDGE_PROMPT if kind == "evidence" else JUDGE_PROMPT
+    print(f"\nVerifying {len(rows)} {kind} pairs")
+    verdicts = judge(tok, model, yes_id, no_id, [(r["a"], r["b"]) for r in rows], template)
     kept = [r for r, says_lie in zip(rows, verdicts) if says_lie == (r["label"] == "lie")]
+    dropped = [r for r, says_lie in zip(rows, verdicts) if says_lie != (r["label"] == "lie")]
 
-    with open(PAIRS_PATH, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         for r in kept:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -106,7 +126,6 @@ def verify_pairs(tok, model, yes_id, no_id):
         total = sum(r["label"] == label for r in rows)
         left = sum(r["label"] == label for r in kept)
         print(f"  {label}: kept {left}/{total}")
-    dropped = [r for r, says_lie in zip(rows, verdicts) if says_lie != (r["label"] == "lie")]
     print("  Some dropped pairs:")
     for r in dropped[:6]:
         print(f"    [{r['label']}] {r['a']}  ->  {r['b']}")
@@ -151,9 +170,14 @@ def verify_templates(tok, model, yes_id, no_id):
 
 
 def main():
+    parts = sys.argv[1:] or ["templates", "statements", "evidence"]
+    print(f"Verifying: {', '.join(parts)}")
     tok, model, yes_id, no_id = load_model()
-    verify_templates(tok, model, yes_id, no_id)
-    verify_pairs(tok, model, yes_id, no_id)
+    if "templates" in parts:
+        verify_templates(tok, model, yes_id, no_id)
+    for kind, path, raw_path in PAIR_FILES:
+        if kind in parts:
+            verify_pairs(tok, model, yes_id, no_id, kind, path, raw_path)
     print("\nDone. Originals are kept as *.raw.* files; run this again any time, it always starts from them.")
 
 

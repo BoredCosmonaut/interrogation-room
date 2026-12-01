@@ -9,6 +9,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 
 MODEL_ID = "Qwen/Qwen2.5-7B-Instruct"
 OUT_PATH = os.path.join("data", "llm_pairs.jsonl")
+EVIDENCE_OUT_PATH = os.path.join("data", "llm_evidence_pairs.jsonl")
 BATCH_SIZE = 32
 PAIRS_PER_CALL = 8
 
@@ -26,8 +27,7 @@ CRIMES = [
     "smuggling", "a burglary", "embezzled money", "a stolen painting",
 ]
 ROLES = [
-    "night guard", "cleaner", "manager", "delivery driver", "bartender", "nurse", "mechanic",
-    "student", "cashier", "cook", "accountant", "dock worker", "taxi driver", "intern", "receptionist",
+    "a night guard", "a cleaner", "a manager", "a delivery driver", "a bartender", "a nurse", "a mechanic", "a student", "a cashier", "a cook", "an accountant", "a dock worker", "a taxi driver", "an intern", "a receptionist",
 ]
 LIE_TYPES = [
     "claims not to know a person, then later reveals knowing them, referring to them only as 'he', 'she' or 'that guy'",
@@ -52,9 +52,62 @@ OK_TYPES = [
     "describes the time of the first statement in a way that is fully consistent with it",
 ]
 
+EV_LIE_TYPES = [
+    "the suspect denies being at a place where the evidence shows them",
+    "the suspect gives a time that the evidence shows is wrong",
+    "the suspect denies a phone call, message or payment that the records show",
+    "the suspect claims they did a task that the log shows was not done",
+    "the suspect claims they were alone, and the evidence shows someone with them, or the other way around",
+    "the suspect denies touching or owning an object that the evidence ties to them",
+    "the suspect claims nothing happened at a place where the evidence shows something happening",
+    "the suspect claims they never left a place that the evidence shows them leaving",
+]
+EV_OK_HARD = ("the suspect mentions the SAME person, place or object as the fact, but says nothing that "
+              "conflicts with it (for example: the records show a call from Sara's number, and the suspect "
+              "says they don't know Sara well)")
+EV_OK_TYPES = [
+    "the suspect explains the fact without denying it",
+    "the suspect talks about a different time than the fact covers",
+    "the suspect talks about an unrelated detail",
+    "the suspect gives a vague answer that commits to nothing, like \"not that I remember\"",
+    "the suspect admits part of what the fact shows",
+    "the suspect describes something that fits together with the fact",
+]
+
+EV_GEN_PROMPT = """You are writing training data for a lie detector in a detective game.
+
+Scenario: a suspect who works as {role} is being interrogated about {crime} at {setting}. Invent names, times and details.
+
+The detective has evidence: records, logs, camera footage, phone records, receipts, badge readers, rosters.
+Write {n} pairs: "a" is ONE fact the evidence shows, as a plain sentence. Write some facts in the suspect's
+first person ("I got a call from Sara Demir's number at 01:05.") and some in third person
+("Camera 2 shows a man in a red jacket at the loading dock at 23:40."). "b" is something the suspect says.
+
+Write exactly {n_lie} pairs with label "lie": b cannot be true if fact a is true. Use these patterns:
+{lie_list}
+
+Write exactly {n_ok} pairs with label "ok": b can still be true even if fact a is true. Use these patterns:
+{ok_list}
+
+Rules:
+- Natural spoken English for b, like a real nervous suspect. 5 to 30 words per sentence.
+- Vary vocabulary. Do not reuse sentences between pairs.
+- Never write phone numbers, license plates or addresses that could be real. Refer to phone lines by a person's name or an ID like "line #A-17".
+- Output ONLY one JSON object per line: {{"a": "...", "b": "...", "label": "lie"}} or {{"a": "...", "b": "...", "label": "ok"}}
+"""
+
+EV_JUDGE_PROMPT = """Fact A is established by evidence (records, cameras, logs). Statement B was said by a suspect in an interrogation.
+
+A (fact): "{a}"
+B (suspect): "{b}"
+
+Does B contradict A? Answer YES only if B cannot be true when A is true.
+Mentioning the same person, place or object is NOT enough for YES. Vague answers, questions and explanations are NO.
+Answer with one word: YES or NO."""
+
 GEN_PROMPT = """You are writing training data for a lie detector in a detective game.
 
-Scenario: a {role} is being interrogated about {crime} at {setting}. Invent names, times and details.
+Scenario: a suspect who works as {role} is being interrogated about {crime} at {setting}. Invent names, times and details.
 
 Write {n} pairs of statements made by the suspect: "a" is said earlier, "b" later in the same interrogation.
 
@@ -93,12 +146,18 @@ def batched_generate(model, tok, prompts, max_new_tokens, temperature):
     return tok.batch_decode(new, skip_special_tokens=True)
 
 
-def make_prompt():
+def make_prompt(kind):
     n_lie = PAIRS_PER_CALL // 2
     n_ok = PAIRS_PER_CALL - n_lie
-    lies = random.sample(LIE_TYPES, n_lie)
-    oks = random.sample(OK_TYPES, n_ok)
-    return GEN_PROMPT.format(
+    if kind == "evidence":
+        lies = random.sample(EV_LIE_TYPES, n_lie)
+        oks = [EV_OK_HARD] + random.sample(EV_OK_TYPES, n_ok - 1)
+        template = EV_GEN_PROMPT
+    else:
+        lies = random.sample(LIE_TYPES, n_lie)
+        oks = random.sample(OK_TYPES, n_ok)
+        template = GEN_PROMPT
+    return template.format(
         role=random.choice(ROLES), crime=random.choice(CRIMES), setting=random.choice(SETTINGS),
         n=PAIRS_PER_CALL, n_lie=n_lie, n_ok=n_ok,
         lie_list="\n".join(f"- {t}" for t in lies),
@@ -125,18 +184,19 @@ def parse_pairs(raw):
     return pairs
 
 
-def judge(model, tok, pairs):
-    prompts = [JUDGE_PROMPT.format(a=p["a"], b=p["b"]) for p in pairs]
+def judge(model, tok, pairs, kind):
+    template = EV_JUDGE_PROMPT if kind == "evidence" else JUDGE_PROMPT
+    prompts = [template.format(a=p["a"], b=p["b"]) for p in pairs]
     answers = []
     for i in range(0, len(prompts), BATCH_SIZE * 2):
         answers += batched_generate(model, tok, prompts[i:i + BATCH_SIZE * 2], max_new_tokens=3, temperature=0)
     return ["YES" in a.upper() for a in answers]
 
 
-def count_existing():
-    if not os.path.exists(OUT_PATH):
+def count_existing(out_path):
+    if not os.path.exists(out_path):
         return 0, 0
-    with open(OUT_PATH, encoding="utf-8") as f:
+    with open(out_path, encoding="utf-8") as f:
         rows = [json.loads(l) for l in f if l.strip()]
     return len(rows), max((r["scenario"] for r in rows), default=-1) + 1
 
@@ -144,11 +204,14 @@ def count_existing():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=5000, help="how many verified pairs to end up with")
+    parser.add_argument("--kind", choices=["statements", "evidence"], default="statements",
+                        help="statements: two suspect statements. evidence: an evidence fact vs a suspect statement")
     args = parser.parse_args()
+    out_path = OUT_PATH if args.kind == "statements" else EVIDENCE_OUT_PATH
 
     os.makedirs("data", exist_ok=True)
-    have, next_scenario = count_existing()
-    print(f"{have} pairs already in {OUT_PATH}, target {args.target}")
+    have, next_scenario = count_existing(out_path)
+    print(f"[{args.kind}] {have} pairs already in {out_path}, target {args.target}")
     if have >= args.target:
         return
 
@@ -159,7 +222,7 @@ def main():
 
     stats = {"generated": 0, "kept": 0}
     while have < args.target:
-        raws = batched_generate(model, tok, [make_prompt() for _ in range(BATCH_SIZE)],
+        raws = batched_generate(model, tok, [make_prompt(args.kind) for _ in range(BATCH_SIZE)],
                                 max_new_tokens=1200, temperature=0.9)
 
         batch = []
@@ -171,10 +234,10 @@ def main():
         if not batch:
             continue
 
-        verdicts = judge(model, tok, batch)
+        verdicts = judge(model, tok, batch, args.kind)
         kept = [p for p, says_lie in zip(batch, verdicts) if says_lie == (p["label"] == "lie")]
 
-        with open(OUT_PATH, "a", encoding="utf-8") as f:
+        with open(out_path, "a", encoding="utf-8") as f:
             for p in kept:
                 f.write(json.dumps(p, ensure_ascii=False) + "\n")
 
@@ -185,8 +248,8 @@ def main():
         print(f"  +{len(kept)}/{len(batch)} kept ({n_lie} lies)  total {have}/{args.target}  "
               f"judge agreement so far {stats['kept'] / stats['generated']:.0%}")
 
-    print(f"\nDone. {have} pairs in {OUT_PATH}")
-    with open(OUT_PATH, encoding="utf-8") as f:
+    print(f"\nDone. {have} pairs in {out_path}")
+    with open(out_path, encoding="utf-8") as f:
         rows = [json.loads(l) for l in f]
     for r in random.sample(rows, min(8, len(rows))):
         print(f"  [{r['label']}] {r['a']}  ->  {r['b']}")
