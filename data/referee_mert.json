@@ -1,0 +1,143 @@
+{
+  "case": "cases/mert.json",
+  "tests": [
+    {
+      "a": "E7",
+      "b": "There were other guards on duty that night.",
+      "expect": "lie",
+      "note": "roster vs other guards"
+    },
+    {
+      "a": "C2",
+      "b": "I never left my post on Tuesday night.",
+      "expect": "lie",
+      "note": "block C connection vs never left"
+    },
+    {
+      "a": "E3",
+      "b": "I was at the guard post the whole time from 01:00 to 01:45.",
+      "expect": "lie",
+      "note": "camera vs at post"
+    },
+    {
+      "a": "E2",
+      "b": "I was doing rounds the whole time between 00:30 and 02:00.",
+      "expect": "lie",
+      "note": "badge gap vs rounds all night"
+    },
+    {
+      "a": "E6",
+      "b": "Nobody called me on Tuesday night.",
+      "expect": "lie",
+      "note": "phone record vs no calls"
+    },
+    {
+      "a": "C1",
+      "b": "Kemal Aydın has never contacted me.",
+      "expect": "lie",
+      "note": "caller connection vs never contacted"
+    },
+    {
+      "a": "E1",
+      "b": "I inspected every truck that left through Gate 2 on Tuesday night.",
+      "expect": "lie",
+      "note": "gate log vs inspected all"
+    },
+    {
+      "a": "E5",
+      "b": "I have never lived anywhere except Mersin.",
+      "expect": "lie",
+      "note": "employment file vs only Mersin"
+    },
+    {
+      "a": "I don't know anyone named Kemal Aydın.",
+      "b": "Kemal Aydın is an old friend from my neighborhood.",
+      "expect": "lie",
+      "note": "knowledge slip"
+    },
+    {
+      "a": "I never left my post on Tuesday night.",
+      "b": "I stepped away from my post for a few minutes around one.",
+      "expect": "lie",
+      "note": "alibi slip"
+    },
+    {
+      "a": "I've never heard of Kemal Aydın.",
+      "b": "Kemal Aydın doesn't drive that kind of truck.",
+      "expect": "lie",
+      "note": "hard: implied knowledge"
+    },
+    {
+      "a": "C1",
+      "b": "I don't know anyone named Kemal Aydın.",
+      "expect": "ok",
+      "note": "same-name shortcut: being called is not knowing someone"
+    },
+    {
+      "a": "E4",
+      "b": "I don't know Kemal Aydın.",
+      "expect": "ok",
+      "note": "same-name shortcut: a name in the records is not someone you know"
+    },
+    {
+      "a": "E2",
+      "b": "I did my rounds at 00:30 and 02:00.",
+      "expect": "ok",
+      "note": "matches the badge reader"
+    },
+    {
+      "a": "E5",
+      "b": "I moved to Mersin four years ago for work.",
+      "expect": "ok",
+      "note": "fits the employment file"
+    },
+    {
+      "a": "E7",
+      "b": "I was alone on my shift, as usual.",
+      "expect": "ok",
+      "note": "fits the roster"
+    },
+    {
+      "a": "E4",
+      "b": "I had never seen that truck before Tuesday.",
+      "expect": "ok",
+      "note": "same truck, no conflict"
+    },
+    {
+      "a": "E1",
+      "b": "Someone must have forgotten to sign the log.",
+      "expect": "ok",
+      "note": "explains the fact"
+    },
+    {
+      "a": "C2",
+      "b": "I was just checking the area behind container block C.",
+      "expect": "ok",
+      "note": "admission, not a denial"
+    },
+    {
+      "a": "I was at my post all night.",
+      "b": "My shift starts at ten.",
+      "expect": "ok",
+      "note": "time detail after alibi"
+    },
+    {
+      "a": "I never left my post on Tuesday night.",
+      "b": "The night was quiet, nothing happened.",
+      "expect": "ok",
+      "note": "consistent detail"
+    },
+    {
+      "a": "I've never heard of Kemal Aydın.",
+      "b": "Why do you keep asking me about Kemal Aydın?",
+      "expect": "ok",
+      "note": "question"
+    },
+    {
+      "a": "I left my post at around 01:10.",
+      "b": "I walked away from the guard post just after 01:00.",
+      "expect": "ok",
+      "note": "paraphrase, not a contradiction"
+    }
+  ]
+}
