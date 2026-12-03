@@ -6,3 +6,6 @@ __pycache__/
 checkpoints/
 !data/llm_pairs.jsonl
 !data/llm_pairs.raw.jsonl
+!data/llm_evidence_pairs.jsonl
+!data/llm_evidence_pairs.raw.jsonl!data/llm_evidence_pairs.jsonl
+!data/llm_evidence_pairs.raw.jsonl
