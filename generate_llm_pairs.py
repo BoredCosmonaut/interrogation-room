@@ -10,7 +10,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 MODEL_ID = "Qwen/Qwen2.5-7B-Instruct"
 OUT_PATH = os.path.join("data", "llm_pairs.jsonl")
 EVIDENCE_OUT_PATH = os.path.join("data", "llm_evidence_pairs.jsonl")
-BATCH_SIZE = 32
+BATCH_SIZE = 16
 PAIRS_PER_CALL = 8
 
 SETTINGS = [
@@ -188,8 +188,8 @@ def judge(model, tok, pairs, kind):
     template = EV_JUDGE_PROMPT if kind == "evidence" else JUDGE_PROMPT
     prompts = [template.format(a=p["a"], b=p["b"]) for p in pairs]
     answers = []
-    for i in range(0, len(prompts), BATCH_SIZE * 2):
-        answers += batched_generate(model, tok, prompts[i:i + BATCH_SIZE * 2], max_new_tokens=3, temperature=0)
+    for i in range(0, len(prompts), BATCH_SIZE):
+        answers += batched_generate(model, tok, prompts[i:i + BATCH_SIZE], max_new_tokens=3, temperature=0)
     return ["YES" in a.upper() for a in answers]
 
 
@@ -241,6 +241,7 @@ def main():
             for p in kept:
                 f.write(json.dumps(p, ensure_ascii=False) + "\n")
 
+        torch.cuda.empty_cache()
         stats["generated"] += len(batch)
         stats["kept"] += len(kept)
         have += len(kept)
