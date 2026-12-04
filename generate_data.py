@@ -1,3 +1,17 @@
+import argparse
+"""
+generate_data.py
+Builds a synthetic dataset of "knowledge contradiction" pairs for the
+Interrogation Room contradiction detector.
+
+Each example is a pair of statements from the same suspect:
+    statement_a: an earlier claim (usually a denial)
+    statement_b: a later claim
+    label:       1 = contradiction, 0 = no contradiction
+
+Output: data/train.jsonl, data/val.jsonl, data/test.jsonl
+"""
+
 import json
 import os
 import random
@@ -269,7 +283,13 @@ def main():
     out_dir = DATA_DIR
     os.makedirs(out_dir, exist_ok=True)
     splits = split_templates(load_templates())
-    loaded = [load_llm_pairs(prefix, path) for prefix, path in LLM_PAIR_FILES]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--skip", nargs="*", default=[], choices=[p for p, _ in LLM_PAIR_FILES],
+                        help="leave out LLM pair files, e.g. --skip ev")
+    args = parser.parse_args()
+    if args.skip:
+        print(f"Leaving out: {', '.join(args.skip)}")
+    loaded = [load_llm_pairs(prefix, path) for prefix, path in LLM_PAIR_FILES if prefix not in args.skip]
 
     for split in ["train", "val", "test"]:
         examples = balance(make_pairs(split, splits[split]))
