@@ -12,7 +12,10 @@ DATA_DIR = "data"
 PAIR_FILES = [
     ("statements", os.path.join(DATA_DIR, "llm_pairs.jsonl"), os.path.join(DATA_DIR, "llm_pairs.raw.jsonl")),
     ("evidence", os.path.join(DATA_DIR, "llm_evidence_pairs.jsonl"), os.path.join(DATA_DIR, "llm_evidence_pairs.raw.jsonl")),
+    ("hard", os.path.join(DATA_DIR, "llm_hard_pairs.jsonl"), os.path.join(DATA_DIR, "llm_hard_pairs.raw.jsonl")),
+    ("hard_ev", os.path.join(DATA_DIR, "llm_hard_ev_pairs.jsonl"), os.path.join(DATA_DIR, "llm_hard_ev_pairs.raw.jsonl")),
 ]
+EVIDENCE_KINDS = ("evidence", "hard_ev")
 TEMPLATES_PATH = os.path.join(DATA_DIR, "templates_augmented.json")
 TEMPLATES_RAW = os.path.join(DATA_DIR, "templates_augmented.raw.json")
 
@@ -36,6 +39,8 @@ Answer YES only if ALL of these are true:
 - A and B cannot both be true, or B shows the suspect knows something that A denied knowing.
 
 Answer NO if B is a question, hearsay ("I heard", "someone told me"), a guess about other people, an extra detail that fits with A, or anything that could still be true together with A.
+Saying the same thing as A in other words is NO.
+If one side shows direct contact with a person (a call, message or meeting) and the other side says the suspect does not know that person, answer YES.
 
 Answer with one word: YES or NO."""
 
@@ -51,6 +56,7 @@ Answer YES only if B cannot be true when A is true.
 Answer NO if B is a question, a vague answer ("not that I remember"), hearsay, about a different time or thing,
 an explanation of A, or anything that could still be true together with A.
 Mentioning the same person, place or object as A is NOT enough for YES.
+If one side shows direct contact with a person (a call, message or meeting) and the other side says the suspect does not know that person, answer YES.
 
 Answer with one word: YES or NO."""
 
@@ -112,7 +118,7 @@ def verify_pairs(tok, model, yes_id, no_id, kind, path, raw_path):
     with open(raw_path, encoding="utf-8") as f:
         rows = [json.loads(l) for l in f if l.strip()]
 
-    template = EV_JUDGE_PROMPT if kind == "evidence" else JUDGE_PROMPT
+    template = EV_JUDGE_PROMPT if kind in EVIDENCE_KINDS else JUDGE_PROMPT
     print(f"\nVerifying {len(rows)} {kind} pairs")
     verdicts = judge(tok, model, yes_id, no_id, [(r["a"], r["b"]) for r in rows], template)
     kept = [r for r, says_lie in zip(rows, verdicts) if says_lie == (r["label"] == "lie")]
@@ -170,7 +176,7 @@ def verify_templates(tok, model, yes_id, no_id):
 
 
 def main():
-    parts = sys.argv[1:] or ["templates", "statements", "evidence"]
+    parts = sys.argv[1:] or ["templates"] + [k for k, _, _ in PAIR_FILES]
     print(f"Verifying: {', '.join(parts)}")
     tok, model, yes_id, no_id = load_model()
     if "templates" in parts:

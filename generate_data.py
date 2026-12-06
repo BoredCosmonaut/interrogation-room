@@ -190,6 +190,8 @@ def split_templates(templates):
 LLM_PAIR_FILES = [
     ("llm", os.path.join(DATA_DIR, "llm_pairs.jsonl")),
     ("ev", os.path.join(DATA_DIR, "llm_evidence_pairs.jsonl")),
+    ("hard", os.path.join(DATA_DIR, "llm_hard_pairs.jsonl")),
+    ("hard_ev", os.path.join(DATA_DIR, "llm_hard_ev_pairs.jsonl")),
 ]
 
 

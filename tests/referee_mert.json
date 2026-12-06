@@ -70,8 +70,8 @@
     {
       "a": "C1",
       "b": "I don't know anyone named Kemal Aydın.",
-      "expect": "ok",
-      "note": "same-name shortcut: being called is not knowing someone"
+      "expect": "lie",
+      "note": "reasonable judge: direct contact vs 'I don't know him'"
     },
     {
       "a": "E4",
@@ -138,6 +138,18 @@
       "b": "I walked away from the guard post just after 01:00.",
       "expect": "ok",
       "note": "paraphrase, not a contradiction"
+    },
+    {
+      "a": "E6",
+      "b": "I don't know who called me that night.",
+      "expect": "ok",
+      "note": "an unknown line ID, he doesn't have to know the caller"
+    },
+    {
+      "a": "C1",
+      "b": "Kemal Aydın called me, but only to ask for directions.",
+      "expect": "ok",
+      "note": "admits the contact, explains it"
     }
   ]
 }

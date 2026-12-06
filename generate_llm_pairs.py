@@ -8,8 +8,13 @@ import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
 MODEL_ID = "Qwen/Qwen2.5-7B-Instruct"
-OUT_PATH = os.path.join("data", "llm_pairs.jsonl")
-EVIDENCE_OUT_PATH = os.path.join("data", "llm_evidence_pairs.jsonl")
+OUT_PATHS = {
+    "statements": os.path.join("data", "llm_pairs.jsonl"),
+    "evidence": os.path.join("data", "llm_evidence_pairs.jsonl"),
+    "hard": os.path.join("data", "llm_hard_pairs.jsonl"),
+    "hard_ev": os.path.join("data", "llm_hard_ev_pairs.jsonl"),
+}
+EVIDENCE_KINDS = ("evidence", "hard_ev")
 BATCH_SIZE = 16
 PAIRS_PER_CALL = 8
 
@@ -63,8 +68,8 @@ EV_LIE_TYPES = [
     "the suspect claims they never left a place that the evidence shows them leaving",
 ]
 EV_OK_HARD = ("the suspect mentions the SAME person, place or object as the fact, but says nothing that "
-              "conflicts with it (for example: the records show a call from Sara's number, and the suspect "
-              "says they don't know Sara well)")
+              "conflicts with it (for example: a car is registered to Sara Demir, and the suspect says they "
+              "don't know Sara Demir)")
 EV_OK_TYPES = [
     "the suspect explains the fact without denying it",
     "the suspect talks about a different time than the fact covers",
@@ -73,6 +78,27 @@ EV_OK_TYPES = [
     "the suspect admits part of what the fact shows",
     "the suspect describes something that fits together with the fact",
 ]
+
+HARD_LIE_TYPES = [
+    "b gives a different time or number for the SAME event or thing as a, and both cannot be right",
+    "b shows the suspect knows or has met a person that a says they don't know",
+    "b places the suspect somewhere else during the SAME moment that a describes",
+    "b shows the suspect handled or saw the SAME object that a says they never touched or saw",
+    "a shows direct contact (a call, message or meeting) with a person, and b says the suspect does not know that person",
+]
+HARD_OK_TYPES = [
+    "b says the SAME thing as a in different words; approximate times that overlap count as the same (\"around 01:10\" and \"just after one\")",
+    "b adds a detail about the SAME person, place or object that fits with a",
+    "b explains why a happened, without denying a",
+    "b admits a, or part of a",
+    "b mentions a background fact about the SAME subject that fits with a (for example, when they moved somewhere, how long they have worked there)",
+    "b says the suspect doesn't know a person who appears in a only as an owner, a name on a document or someone else's contact, not as someone in contact with the suspect",
+    "b gives an opinion or feeling about the SAME subject, without new facts that conflict",
+]
+SAME_SUBJECT_RULE = """
+Every pair must be about the SAME person, place, object or event: b must mention what a is about.
+Lie or not must depend only on WHAT b says, never on the topic being the same.
+"""
 
 EV_GEN_PROMPT = """You are writing training data for a lie detector in a detective game.
 
@@ -88,7 +114,7 @@ Write exactly {n_lie} pairs with label "lie": b cannot be true if fact a is true
 
 Write exactly {n_ok} pairs with label "ok": b can still be true even if fact a is true. Use these patterns:
 {ok_list}
-
+{extra}
 Rules:
 - Natural spoken English for b, like a real nervous suspect. 5 to 30 words per sentence.
 - Vary vocabulary. Do not reuse sentences between pairs.
@@ -103,6 +129,7 @@ B (suspect): "{b}"
 
 Does B contradict A? Answer YES only if B cannot be true when A is true.
 Mentioning the same person, place or object is NOT enough for YES. Vague answers, questions and explanations are NO.
+If one side shows direct contact with a person (a call, message or meeting) and the other side says the suspect does not know that person, answer YES.
 Answer with one word: YES or NO."""
 
 GEN_PROMPT = """You are writing training data for a lie detector in a detective game.
@@ -116,7 +143,7 @@ Write exactly {n_lie} pairs with label "lie": b contradicts a or reveals a was f
 
 Write exactly {n_ok} pairs with label "ok": b does NOT contradict a. Use these patterns:
 {ok_list}
-
+{extra}
 Rules:
 - Natural spoken English, like a real nervous suspect. 5 to 30 words per statement.
 - The contradiction must be clear to a careful reader, but not stated openly. Never write "I lied".
@@ -129,7 +156,10 @@ JUDGE_PROMPT = """A suspect in an interrogation said statement A earlier and sta
 A: "{a}"
 B: "{b}"
 
-Does B contradict A, or reveal that A was false? Answer YES only if both cannot reasonably be true at the same time. Answer with one word: YES or NO."""
+Does B contradict A, or reveal that A was false? Answer YES only if both cannot reasonably be true at the same time.
+Saying the same thing in other words, or adding a detail that fits, is NO.
+If one side shows direct contact with a person (a call, message or meeting) and the other side says the suspect does not know that person, answer YES.
+Answer with one word: YES or NO."""
 
 
 def batched_generate(model, tok, prompts, max_new_tokens, temperature):
@@ -149,17 +179,21 @@ def batched_generate(model, tok, prompts, max_new_tokens, temperature):
 def make_prompt(kind):
     n_lie = PAIRS_PER_CALL // 2
     n_ok = PAIRS_PER_CALL - n_lie
+    extra = ""
     if kind == "evidence":
         lies = random.sample(EV_LIE_TYPES, n_lie)
         oks = [EV_OK_HARD] + random.sample(EV_OK_TYPES, n_ok - 1)
-        template = EV_GEN_PROMPT
-    else:
+    elif kind == "statements":
         lies = random.sample(LIE_TYPES, n_lie)
         oks = random.sample(OK_TYPES, n_ok)
-        template = GEN_PROMPT
+    else:
+        lies = random.sample(HARD_LIE_TYPES, n_lie)
+        oks = random.sample(HARD_OK_TYPES, n_ok)
+        extra = SAME_SUBJECT_RULE
+    template = EV_GEN_PROMPT if kind in EVIDENCE_KINDS else GEN_PROMPT
     return template.format(
         role=random.choice(ROLES), crime=random.choice(CRIMES), setting=random.choice(SETTINGS),
-        n=PAIRS_PER_CALL, n_lie=n_lie, n_ok=n_ok,
+        n=PAIRS_PER_CALL, n_lie=n_lie, n_ok=n_ok, extra=extra,
         lie_list="\n".join(f"- {t}" for t in lies),
         ok_list="\n".join(f"- {t}" for t in oks),
     )
@@ -185,7 +219,7 @@ def parse_pairs(raw):
 
 
 def judge(model, tok, pairs, kind):
-    template = EV_JUDGE_PROMPT if kind == "evidence" else JUDGE_PROMPT
+    template = EV_JUDGE_PROMPT if kind in EVIDENCE_KINDS else JUDGE_PROMPT
     prompts = [template.format(a=p["a"], b=p["b"]) for p in pairs]
     answers = []
     for i in range(0, len(prompts), BATCH_SIZE):
@@ -204,10 +238,10 @@ def count_existing(out_path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=5000, help="how many verified pairs to end up with")
-    parser.add_argument("--kind", choices=["statements", "evidence"], default="statements",
-                        help="statements: two suspect statements. evidence: an evidence fact vs a suspect statement")
+    parser.add_argument("--kind", choices=list(OUT_PATHS), default="statements",
+                        help="statements / evidence, or hard / hard_ev: every pair about the same subject")
     args = parser.parse_args()
-    out_path = OUT_PATH if args.kind == "statements" else EVIDENCE_OUT_PATH
+    out_path = OUT_PATHS[args.kind]
 
     os.makedirs("data", exist_ok=True)
     have, next_scenario = count_existing(out_path)
