@@ -10,7 +10,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSequen
 DETECTOR_DIR = "checkpoints/detector"
 LOG_PATH = os.path.join("data", "playlog.jsonl")
 
-THRESHOLD = 0.6
+THRESHOLD = 0.5
 STRIKES_TO_WIN = 3
 MISTAKES_TO_LOSE = 3
 CONTEXT_TURNS = 3

@@ -5,7 +5,7 @@ import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 DETECTOR_DIR = "checkpoints/detector"
-THRESHOLD = 0.6
+THRESHOLD = 0.5
 
 
 def resolve(ref, case):
