@@ -27,16 +27,15 @@
 {"a": "Phone line #A-17 received a text message from your number at 23:15 confirming your whereabouts.", "b": "I was texting my friend to confirm I was heading home.", "label": "ok", "scenario": 24}
 {"a": "The suspect's badge reader record shows entry to the mall at 23:00.", "b": "I might have gone in but I wasn't supposed to be there.", "label": "ok", "scenario": 26}
 {"a": "A receipt for medicine was found in the suspect's wallet with a purchase date of today.", "b": "That must be an old receipt from last year.", "label": "lie", "scenario": 26}
+{"a": "The suspect's phone records show multiple texts sent to 'Sara' from 02:00 to 02:05.", "b": "I send texts all the time; I don't know who this Sara is.", "label": "lie", "scenario": 26}
 {"a": "Security footage captures the suspect walking past the pharmacy at 22:55.", "b": "I was probably just looking around and didn't realize it was that late.", "label": "ok", "scenario": 26}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was wearing a blue jacket all night.", "label": "lie", "scenario": 27}
 {"a": "Log files show you made a backup on the server at 23:30.", "b": "I usually do backups late at night when there's less activity.", "label": "ok", "scenario": 27}
-{"a": "Sara mentioned she called you at 01:05 about the broken equipment.", "b": "I don't really talk to her much, so she might have the wrong number.", "label": "ok", "scenario": 27}
 {"a": "Receipts indicate you bought snacks at 23:15.", "b": "I often buy snacks late at night, especially when I'm stressed out.", "label": "ok", "scenario": 27}
 {"a": "Roster for security staff shows you working the night shift on December 5th.", "b": "I was working that night, but I didn't see anyone else there.", "label": "ok", "scenario": 28}
 {"a": "Camera footage captures a woman in a green coat near the lost items box at 23:55.", "b": "I saw a couple of people walking around then, but I wasn't near the box myself.", "label": "ok", "scenario": 28}
 {"a": "Phone logs indicate a call from your line at 22:30.", "b": "I was just checking the time on my phone, no calls were made.", "label": "lie", "scenario": 28}
 {"a": "Badge reader log at the bus depot entrance shows multiple entries from different security personnel around 23:30.", "b": "I worked solo that night, nobody was with me.", "label": "lie", "scenario": 28}
-{"a": "Badge readers show you entered the stadium office at 16:30.", "b": "I came in around lunchtime, not sure why they're asking.", "label": "lie", "scenario": 30}
 {"a": "Logs indicate you made an internal call to line #A-17 at 22:00.", "b": "I needed to check on something and called a colleague.", "label": "ok", "scenario": 30}
 {"a": "Phone records confirm a call between you and Alex Morgan at 21:30.", "b": "I didn't talk about work, we chatted about the match instead.", "label": "ok", "scenario": 30}
 {"a": "Roster logs show you were scheduled to start your break at 17:15.", "b": "I remember taking a short break around then, maybe earlier than listed.", "label": "ok", "scenario": 30}
@@ -59,6 +58,7 @@
 {"a": "Logs from the vault door show you accessed it at 23:30.", "b": "I was only checking the security protocols; I didn't do anything wrong.", "label": "ok", "scenario": 36}
 {"a": "Cameras at the bank’s main entrance recorded you entering at 22:50.", "b": "I entered the bank to pick up my paycheck; I didn't start the fire.", "label": "ok", "scenario": 36}
 {"a": "Badge reader logs show you were in the staff room at 17:00.", "b": "I might have been there, but I don't remember clearly.", "label": "ok", "scenario": 49}
+{"a": "Phone records indicate a call from Sara Demir's line #A-17 at 01:05.", "b": "I don't know who that is; I never talk to her.", "label": "lie", "scenario": 49}
 {"a": "Roster shows you were scheduled to clean the storage area at 16:00.", "b": "I was there, but I didn't see anything unusual.", "label": "ok", "scenario": 49}
 {"a": "Camera 1 captured a figure near the laptop display case at 22:10.", "b": "I had a late appointment downtown.", "label": "ok", "scenario": 50}
 {"a": "Phone records indicate a call from line #A-17 at 23:30.", "b": "I recognize that number; it’s my cousin’s.", "label": "ok", "scenario": 50}
@@ -105,8 +105,8 @@
 {"a": "Badge readers at the entrance show Michael Johnson entered the bank at 00:15.", "b": "I wasn't working that night, so I wouldn't have been there.", "label": "lie", "scenario": 67}
 {"a": "Roster entries confirm that Michael Johnson was scheduled to work the late shift.", "b": "Well, that explains where I was at the time.", "label": "ok", "scenario": 67}
 {"a": "Receipts confirm Manager Thompson purchased a coffee mug with the same design as the stolen painting from the café near the store on December 9th.", "b": "I bought it for a colleague who likes that design.", "label": "ok", "scenario": 68}
-{"a": "Phone records show Manager Thompson had a conversation with Sara Demir at 16:00.", "b": "Sara is a new intern; I barely know her.", "label": "ok", "scenario": 68}
 {"a": "Camera footage captures a suspicious individual near the back entrance of the store at 21:45.", "b": "It looks like a homeless person, I didn't notice anyone suspicious.", "label": "ok", "scenario": 68}
+{"a": "Phone record #A-17 shows you called Sara Demir at 01:05 AM.", "b": "I don't know that number.", "label": "lie", "scenario": 72}
 {"a": "Badge reader logs indicate you were in the kitchen between 09:00 and 17:00.", "b": "I only worked during my scheduled hours, I didn't do any extra tasks.", "label": "ok", "scenario": 72}
 {"a": "Roster for the night of the forgery shows you clocked out at 23:00.", "b": "I had to leave work early because there was no food left for dinner.", "label": "ok", "scenario": 72}
 {"a": "Witnesses reported seeing the suspect near the gym entrance shortly after the incident.", "b": "I often go there after my shifts to stretch.", "label": "ok", "scenario": 73}
@@ -126,13 +126,12 @@
 {"a": "Witnesses reported seeing the suspect wearing a dark hoodie around the loading dock at 23:00.", "b": "I usually wear a hoodie when I go out after hours, but that wasn't me.", "label": "ok", "scenario": 80}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was wearing a black jacket that night, so there must be some mistake.", "label": "lie", "scenario": 81}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was just picking up something at the back of the cab around midnight.", "label": "ok", "scenario": 82}
-{"a": "Records show a call from Sara Demir's line #A-17 to your cell at 01:05.", "b": "I don't really know Sara that well and we haven't talked in ages.", "label": "ok", "scenario": 82}
+{"a": "Phone records indicate you made multiple calls from inside the taxi to a suspicious number at 23:55.", "b": "I didn't know that number and I wasn't making any suspicious calls.", "label": "lie", "scenario": 82}
 {"a": "Logs from the taxi company show the GPS device disconnected from your taxi at 23:25.", "b": "The GPS sometimes goes offline on its own, especially after midnight.", "label": "ok", "scenario": 82}
 {"a": "Receipts tied to your badge indicate you used the office kitchen on the day of the theft.", "b": "I often use the kitchen to warm up leftovers from home.", "label": "ok", "scenario": 83}
 {"a": "The security footage from the server room shows no one else except you inside after 22:00.", "b": "I always check the servers after everyone leaves to ensure everything is running smoothly.", "label": "ok", "scenario": 83}
 {"a": "Phone records show a call from John Doe's line #A-17 at 19:30.", "b": "I didn't get any calls that night.", "label": "lie", "scenario": 87}
 {"a": "Log shows the inventory check was supposed to be done at 08:00 but wasn't.", "b": "I forgot to do it, sorry about that.", "label": "ok", "scenario": 87}
-{"a": "Records show a call from Jane Smith's number at 12:30.", "b": "I don't really know her.", "label": "ok", "scenario": 87}
 {"a": "Camera footage shows someone wearing your coat near the lost and found cabinet at 14:00.", "b": "Maybe I put it there to check on something.", "label": "ok", "scenario": 87}
 {"a": "Receipts indicate the cash box was last recorded as empty at 16:30.", "b": "I just assumed it was fine, I didn't think it mattered.", "label": "ok", "scenario": 87}
 {"a": "Roster shows you were scheduled to work the shift on the 15th.", "b": "I did work that day, but I don't recall anything unusual happening.", "label": "ok", "scenario": 91}
@@ -250,7 +249,6 @@
 {"a": "The loading dock cameras captured a man in a blue shirt walking out with a bag similar to the cash box at 02:00.", "b": "I saw someone wearing a blue shirt earlier; I thought it might have been a customer.", "label": "ok", "scenario": 150}
 {"a": "Camera 4 captured a figure in a hoodie near the gym's entrance at 23:00.", "b": "I didn't go outside tonight.", "label": "lie", "scenario": 151}
 {"a": "Roster records show you were listed as off duty during the time of the fire.", "b": "It's possible I wasn't there.", "label": "ok", "scenario": 151}
-{"a": "Sara Demir called your office line at 08:00.", "b": "I only know her by sight from the gym.", "label": "ok", "scenario": 151}
 {"a": "The badge reader shows that a person wearing a green sweater entered the storage room at 19:00.", "b": "I wasn't wearing a green sweater when I went there today.", "label": "lie", "scenario": 155}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "That's probably me, I was checking on the delivery.", "label": "ok", "scenario": 155}
 {"a": "Roster records indicate that no one named John Doe was scheduled to work last night.", "b": "I'm surprised I was called in so late, but it doesn't mean I worked there.", "label": "ok", "scenario": 155}
@@ -258,6 +256,7 @@
 {"a": "Receipts list the suspect purchasing a keychain similar to the one found near the bribe scene.", "b": "I saw that same keychain in a store window once, thought it looked nice.", "label": "ok", "scenario": 157}
 {"a": "Roster logs show the suspect working a night shift on January 15th.", "b": "I usually work nights, so that's expected.", "label": "ok", "scenario": 157}
 {"a": "Camera footage captures the suspect talking to a man in a blue shirt outside the fishing boat at 21:50.", "b": "Maybe it was a delivery, I often talk to people at the docks.", "label": "ok", "scenario": 157}
+{"a": "Line #A-17 records a call from Sara Demir's number at 01:05.", "b": "I swear I didn't take her call last night.", "label": "lie", "scenario": 158}
 {"a": "Camera 1 caught you talking to Tom Smith outside the school gate at 19:15.", "b": "I do know him, but he’s not involved in this.", "label": "ok", "scenario": 158}
 {"a": "Log files reveal you accessed the school’s network at 00:50.", "b": "Not that I remember, but I might have been browsing something.", "label": "ok", "scenario": 158}
 {"a": "Records of your phone calls show an incoming call from the school at 08:15.", "b": "It was just a routine check-in, I guess.", "label": "ok", "scenario": 158}
@@ -283,6 +282,7 @@
 {"a": "Camera footage captured a man in a red jacket leaving the loading dock at 23:50 PM.", "b": "I was just finishing up and heading home.", "label": "ok", "scenario": 167}
 {"a": "Call records show John Doe received a call from Sara Demir's line #A-17 at 01:05 AM.", "b": "Sara and I are colleagues, but she never called me late at night about work.", "label": "ok", "scenario": 167}
 {"a": "Badge reader logs show you entered the museum at 21:15.", "b": "I didn't go to the museum tonight, I was home watching TV.", "label": "lie", "scenario": 168}
+{"a": "Phone records indicate a call from John Doe's line at 01:45.", "b": "I don't know John, he must have the wrong number.", "label": "lie", "scenario": 168}
 {"a": "Roster for today shows you were scheduled to leave early for a personal errand at 16:30.", "b": "I had a dentist appointment that day, but I'm not sure if I went that evening.", "label": "ok", "scenario": 168}
 {"a": "Receipts from the nearby coffee shop show a purchase made at 23:45, which matches your card.", "b": "I might have gotten a late-night snack, but that doesn't mean I was there for the burglary.", "label": "ok", "scenario": 168}
 {"a": "The time-stamped log of your phone shows you were at the loading bay at 23:30.", "b": "I usually check on the trucks there around that time, it's part of my routine.", "label": "ok", "scenario": 168}
@@ -314,7 +314,6 @@
 {"a": "Sara Demir's phone line #A-17 shows a call at 01:05.", "b": "I didn't recognize that number, I didn't get any calls last night.", "label": "lie", "scenario": 185}
 {"a": "The reception desk log shows you and a coworker, Mark, both left the gym at 00:00.", "b": "Mark was my buddy, we left together sometimes, but he's out of town tonight.", "label": "lie", "scenario": 185}
 {"a": "Security footage clearly shows you wearing a blue sweater at the parking lot at 00:15.", "b": "I was looking for my car, I had to park far because everyone was here late today.", "label": "ok", "scenario": 185}
-{"a": "Phone records show a call from Alex at 23:00.", "b": "I don't know Alex, haven't seen him in months.", "label": "ok", "scenario": 185}
 {"a": "Camera 3 captures a woman entering the gym at 23:58, matching your description.", "b": "I saw her earlier, she comes here often, but I didn't see her afterwards.", "label": "ok", "scenario": 185}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't at the loading dock that night.", "label": "lie", "scenario": 186}
 {"a": "Roster shows you signed out of work at 23:00.", "b": "It's possible I left later than recorded, but I don't recall.", "label": "ok", "scenario": 186}
@@ -329,11 +328,12 @@
 {"a": "Roster shows the cook was scheduled to work the night shift, from 19:00 to 07:00.", "b": "I don't usually stay late, but sometimes I do when there's extra work.", "label": "ok", "scenario": 193}
 {"a": "Logs show the door to the storeroom was accessed at 23:35.", "b": "I wasn't aware of any unusual activity that night.", "label": "ok", "scenario": 193}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't go near the loading dock last night.", "label": "lie", "scenario": 194}
+{"a": "Phone records show a call from Sara Demir's number at 01:05.", "b": "That's not my number, I don't know her.", "label": "lie", "scenario": 194}
 {"a": "Roster shows you were scheduled for cleaning duties in the lobby area from 11:30 PM until 2:00 AM.", "b": "I usually hang out in the lobby a bit longer before heading home.", "label": "ok", "scenario": 194}
 {"a": "Receipts show you bought gasoline at the nearby convenience store at 12:00 AM.", "b": "I stopped there to grab a snack and pick up some supplies for work.", "label": "ok", "scenario": 194}
 {"a": "Witnesses reported seeing a person wearing a mask carrying a lighter around the building shortly before the fire.", "b": "I was wearing a mask because it was cold outside, and I had a lighter in my pocket to light up a cigarette.", "label": "ok", "scenario": 194}
 {"a": "Logs show you accessed the building's electrical panel at 11:10 PM.", "b": "I checked the circuit breaker to make sure everything was working properly.", "label": "ok", "scenario": 194}
-{"a": "Witnesses reported seeing the suspect talking to Mike Johnson in front of the dealership around the time of the incident.", "b": "I met Mike in the morning, but I couldn't have been there during the evening.", "label": "lie", "scenario": 195}
+{"a": "Phone records show a call from Sara Demir's number at 01:05.", "b": "I don't recognize her name, but I must have gotten the call by mistake.", "label": "lie", "scenario": 195}
 {"a": "Receipts from a local diner show the suspect dining at 21:00.", "b": "I had dinner out because my wife wasn't feeling well.", "label": "ok", "scenario": 195}
 {"a": "A security camera captured the suspect carrying a toolbox similar to the one used in the sabotage.", "b": "I have a toolbox like that, but I use it for fixing up old cars at home.", "label": "ok", "scenario": 195}
 {"a": "The video footage confirms you were near the parking lot entrance at 23:00.", "b": "I was supposed to meet someone there, but I didn’t see anyone fighting.", "label": "ok", "scenario": 199}
@@ -373,10 +373,10 @@
 {"a": "Receipts from the local bakery match the times you were in the area.", "b": "I stopped by to buy some bread for a friend.", "label": "ok", "scenario": 214}
 {"a": "Log indicates the trash was collected at 23:15, but it was still full.", "b": "Another janitor must have taken care of it after my shift.", "label": "ok", "scenario": 214}
 {"a": "Receipts show a payment from the warehouse to your personal account at 10:30.", "b": "I don’t know anything about that, it wasn’t me.", "label": "lie", "scenario": 215}
-{"a": "Sara Demir called your work phone at 01:05.", "b": "Sara? I can’t say I know her.", "label": "ok", "scenario": 215}
 {"a": "You were seen on camera near the warehouse’s main gate at 23:00.", "b": "I was only walking by, no reason to stay there longer.", "label": "ok", "scenario": 215}
 {"a": "Roster shows you were supposed to be on a different shift today.", "b": "I’ve covered shifts before when someone was sick.", "label": "ok", "scenario": 215}
 {"a": "Phone records confirm you were on line #A-17 at 23:45.", "b": "I don’t recall why I was on the line then.", "label": "ok", "scenario": 215}
+{"a": "Security footage shows a second person with you in the restricted area at 22:40.", "b": "I don’t remember anyone coming with me.", "label": "lie", "scenario": 215}
 {"a": "You accessed the warehouse’s secure database at 23:00.", "b": "I’m an authorized user, I need access for my job.", "label": "ok", "scenario": 215}
 {"a": "Badge reader logs show multiple entries from the supply room that night.", "b": "I was working overtime, had to check stock several times.", "label": "ok", "scenario": 215}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was just grabbing supplies for the night shift.", "label": "ok", "scenario": 216}
@@ -385,7 +385,6 @@
 {"a": "Witnesses saw you talking to Tom Johnson outside the main entrance around 23:30.", "b": "Tom and I are acquaintances, we often chat after my shift.", "label": "ok", "scenario": 217}
 {"a": "Roster shows you should have been on duty at the loading dock tonight.", "b": "I usually take a shortcut through the back alley instead of going to the loading dock.", "label": "ok", "scenario": 217}
 {"a": "Receipts found in your bag match those from the local hardware store.", "b": "Yes, I did pick up some tools for fixing stuff around the building.", "label": "ok", "scenario": 217}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was just grabbing some coffee at the café across the street.", "label": "lie", "scenario": 219}
 {"a": "Roster shows you signed in at the lab at 17:00.", "b": "Yes, I was there, but I had to finish up a report before heading home.", "label": "ok", "scenario": 219}
 {"a": "Badge reader logs show you were in the restricted area after hours.", "b": "Look, I needed to check on something important, but I didn’t take anything.", "label": "ok", "scenario": 219}
 {"a": "Receipts match the purchases you made at the university store on the day of the incident.", "b": "Oh yeah, I needed a new lab coat and some other supplies.", "label": "ok", "scenario": 219}
@@ -426,9 +425,9 @@
 {"a": "Security footage captures two people at the main entrance at 22:00.", "b": "I was alone when I left the building.", "label": "lie", "scenario": 241}
 {"a": "Receipts from a local cafe match the time you were logged out at the station.", "b": "I did stop by for a quick coffee, but I didn't take anything.", "label": "ok", "scenario": 241}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I swear I was in my dorm room at that time.", "label": "lie", "scenario": 242}
+{"a": "Phone records show a call to line #A-17 from the suspect's number at 01:10.", "b": "I don't know that line; it doesn't belong to me.", "label": "lie", "scenario": 242}
 {"a": "Receipts from a nearby convenience store show a purchase by the suspect at 23:55.", "b": "I bought some snacks, but I wasn't involved in anything illegal.", "label": "ok", "scenario": 242}
 {"a": "The suspect’s badge reader record shows entry into the restricted storage area at 22:30.", "b": "I needed to check something, but I didn’t start a fire.", "label": "ok", "scenario": 242}
-{"a": "Sara Demir's number is recorded in the suspect's phone at 01:05.", "b": "I got a call from an unknown number, but I don't know who it was.", "label": "ok", "scenario": 242}
 {"a": "Log files indicate the suspect accessed sensitive documents just before midnight.", "b": "I was reviewing the documents for work-related purposes, but I didn’t do anything harmful.", "label": "ok", "scenario": 242}
 {"a": "Security footage captures the suspect near the bakery’s kitchen entrance around 23:00.", "b": "I was checking the temperature of the oven, but I didn’t start a fire.", "label": "ok", "scenario": 242}
 {"a": "Camera 4 captured someone leaving the museum with a suspicious bag at 21:15, which matches the description of the bag in the stolen goods list.", "b": "That could be anyone; I haven't seen that bag before.", "label": "ok", "scenario": 245}
@@ -467,7 +466,6 @@
 {"a": "Badge reader logs show the suspect entered the restricted area of the parking garage at 23:57.", "b": "I didn't go near that area that night.", "label": "lie", "scenario": 260}
 {"a": "Camera footage shows a person matching the suspect's description handling a large package at the loading dock at 23:40.", "b": "That must have been someone else, I was driving my truck then.", "label": "lie", "scenario": 260}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I might have passed by there, but I wasn't working on anything specific.", "label": "ok", "scenario": 260}
-{"a": "Phone line #A-17 received a call from Sara's number at 01:05.", "b": "Sara? I don't really know her, maybe she thought it was my number.", "label": "ok", "scenario": 260}
 {"a": "Camera footage captures a man in a red jacket at the loading dock at 23:40.", "b": "That doesn't prove I was there for anything suspicious.", "label": "ok", "scenario": 261}
 {"a": "Roster shows the suspect was scheduled to work alone from 22:00 to 06:00.", "b": "I usually take breaks during my shift.", "label": "ok", "scenario": 261}
 {"a": "Receipts from the bakery’s supplier show a pick-up at 02:30 with the suspect's badge number.", "b": "I had a legitimate reason for being there that night.", "label": "ok", "scenario": 261}
@@ -523,7 +521,6 @@
 {"a": "Log files show you accessed the kitchen storage at 23:55.", "b": "I was just checking for something to make sure the door was locked.", "label": "ok", "scenario": 285}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't at the loading dock after work today.", "label": "lie", "scenario": 288}
 {"a": "Roster shows you were on duty for the night shift last Wednesday.", "b": "I was sick that day and didn't work.", "label": "lie", "scenario": 288}
-{"a": "Sara Demir sent you a text at 01:05.", "b": "I don't know her well and don't remember getting a text from her.", "label": "ok", "scenario": 288}
 {"a": "Security footage shows a man wearing your jacket near the loading dock at 23:40.", "b": "I lent my jacket to a friend, but I didn't know he would go there.", "label": "ok", "scenario": 288}
 {"a": "Phone records indicate you used line #A-17 at 01:05.", "b": "I might have answered a call but can't recall which one.", "label": "ok", "scenario": 288}
 {"a": "Log entries show you made a drink for a customer named John Doe at 23:30.", "b": "I might have made a drink around that time, but I can’t remember for sure.", "label": "ok", "scenario": 292}
@@ -581,12 +578,11 @@
 {"a": "Records show you received a text message from Carol Wilson at 00:00.", "b": "I don't know who she is, and I wasn't expecting any messages at that hour.", "label": "lie", "scenario": 321}
 {"a": "Camera footage at 22:35 clearly shows a man in a blue hoodie moving a large box from the parking lot to the loading dock.", "b": "I was just watching TV at home and couldn't have done that.", "label": "lie", "scenario": 321}
 {"a": "Phone records show a call from Sara Demir's number at 01:05.", "b": "I don't recognize this number, I didn't make any calls that night.", "label": "lie", "scenario": 322}
-{"a": "Badge reader logs indicate you entered the secure area at 19:25.", "b": "I went there around 19:30, maybe I missed the log entry.", "label": "lie", "scenario": 322}
 {"a": "Camera footage captures a figure matching your description near the parking lot at 23:50.", "b": "I know someone who looks like me and they sometimes hang around here after hours.", "label": "ok", "scenario": 322}
 {"a": "Line #A-17 records a conversation where Sara Demir mentioned seeing you near the assault scene.", "b": "Sara and I work in the same building, she could have seen me walking through the parking lot.", "label": "ok", "scenario": 322}
 {"a": "Log entries show a repair done on the victim's car at 21:30 which you were responsible for.", "b": "I did fix the car that night, but I didn't cause any trouble after that.", "label": "ok", "scenario": 322}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "Not me, I was in my office all night.", "label": "lie", "scenario": 323}
 {"a": "The badge reader log shows you entered the parking garage at 23:55.", "b": "Maybe I went there for a smoke, I wasn't supposed to go in.", "label": "ok", "scenario": 323}
+{"a": "Sara Demir called your office line #A-17 at 01:05.", "b": "I don't recognize that number, I don't know who she is.", "label": "lie", "scenario": 323}
 {"a": "The security footage shows you leaving the building at 23:59.", "b": "I left to check on something, but I didn't go far.", "label": "ok", "scenario": 323}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't wearing a red jacket last night.", "label": "lie", "scenario": 325}
 {"a": "Phone records show you made a call to line #A-17 at 01:05.", "b": "Yes, but I was making a personal call, not related to work.", "label": "ok", "scenario": 325}
@@ -651,7 +647,6 @@
 {"a": "Badge reader logs indicate you were inside the main university building after hours.", "b": "I was just checking on the building, maybe for safety reasons.", "label": "ok", "scenario": 384}
 {"a": "Camera footage clearly shows two figures in the loading dock area at 1 AM.", "b": "There must have been another driver helping me, I didn't go there alone.", "label": "ok", "scenario": 384}
 {"a": "Log entry for 9 PM shows you were supposed to be at the central warehouse.", "b": "I remember being at the warehouse, but maybe someone else misread my schedule.", "label": "ok", "scenario": 384}
-{"a": "Roster entries indicate you were assigned to work at the reception desk during the time of the alleged bribe.", "b": "That doesn't sound familiar, I usually work in the warehouse.", "label": "lie", "scenario": 386}
 {"a": "Receipts show you made a purchase from a convenience store near the factory on the night of the incident.", "b": "I needed to grab some snacks after my shift, I always do that.", "label": "ok", "scenario": 386}
 {"a": "Logs from the factory's access control system confirm your presence in the finance department at 23:00.", "b": "I might have gone there without telling anyone.", "label": "ok", "scenario": 386}
 {"a": "A security guard saw a person matching your description walking near the loading dock at midnight.", "b": "I was just jogging around the campus to stay fit.", "label": "ok", "scenario": 386}
@@ -787,7 +782,6 @@
 {"a": "Roster indicates you were scheduled to work at the casino from 22:00 to 06:00.", "b": "I usually clock in early, but sometimes I stay late at home before heading to work.", "label": "ok", "scenario": 470}
 {"a": "Log entries show you delivered packages to the casino from 23:00 to 01:00.", "b": "I didn't deliver anything to the casino that night, only to the nearby mall.", "label": "lie", "scenario": 470}
 {"a": "Receipts from the casino indicate a purchase at the gift shop around 00:30.", "b": "I saw someone else buying something, so I might have been near there without noticing.", "label": "ok", "scenario": 470}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't there, I was at the garage.", "label": "lie", "scenario": 472}
 {"a": "Records indicate a call to line #A-17 from an unknown number at 23:55.", "b": "I don't recognize the number, but I did get a call.", "label": "ok", "scenario": 472}
 {"a": "Badges scanned at the entrance show you were there at 23:30.", "b": "I was there, but I was just picking up some supplies for the garage.", "label": "ok", "scenario": 472}
 {"a": "Security footage captures you near the bakery entrance at 23:00.", "b": "That's when I was on my way home after work.", "label": "ok", "scenario": 472}
@@ -848,7 +842,6 @@
 {"a": "Receipts confirm the suspect bought a bottle of cleaning fluid from a nearby store at 22:30.", "b": "I needed some for my equipment, but it wasn’t for anything suspicious.", "label": "ok", "scenario": 507}
 {"a": "Badge reader logs show the suspect passed through security at 21:45.", "b": "I went to the cafeteria, but I came back quickly.", "label": "ok", "scenario": 507}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't go there tonight.", "label": "lie", "scenario": 509}
-{"a": "Phone records show a call from Sara Demir's number at 01:05.", "b": "I don't know her well, so I wouldn't have called.", "label": "ok", "scenario": 509}
 {"a": "The log shows the document was tampered with during your shift on March 15th.", "b": "I might have been busy with my usual tasks that day.", "label": "ok", "scenario": 509}
 {"a": "The badge reader at the restricted access door shows you entered the area at 22:15.", "b": "I needed to check on the cleaning supplies in the storage room.", "label": "ok", "scenario": 509}
 {"a": "Roster records indicate you worked the night shift with John Smith from 20:00 to 08:00.", "b": "John and I often take breaks together, so he might have seen me.", "label": "ok", "scenario": 509}
@@ -866,7 +859,6 @@
 {"a": "Log files from the security system reveal you accessed the safe at 22:00.", "b": "I was checking the safe to make sure everything was in order.", "label": "ok", "scenario": 514}
 {"a": "Records show you had a meeting with the bank manager at 18:30.", "b": "We discussed some maintenance issues for the next day.", "label": "ok", "scenario": 514}
 {"a": "Camera 2 shows a man in a red jacket near the broken equipment around 23:00.", "b": "I saw someone else in a red jacket around there.", "label": "ok", "scenario": 517}
-{"a": "Line #A-17 shows you had a conversation with Sara Demir around the time of the incident.", "b": "I don't know why she would call me; we haven't talked in years.", "label": "ok", "scenario": 517}
 {"a": "The delivery log shows you signed off on the last delivery before the equipment was damaged.", "b": "I signed it, but that doesn't mean anything.", "label": "ok", "scenario": 517}
 {"a": "Receipts from the nearby convenience store match your signature, indicating you were there around 23:30.", "b": "I bought some snacks to eat on the way back home.", "label": "ok", "scenario": 517}
 {"a": "Security camera footage at 23:40 shows a suspicious man wearing the same uniform near the stolen painting area.", "b": "I swear I was just making my rounds, nowhere near there.", "label": "lie", "scenario": 519}
@@ -881,7 +873,6 @@
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was in my office and didn't leave until closing time.", "label": "lie", "scenario": 523}
 {"a": "Receipts show a $500 expense at a local art gallery on the day of the theft.", "b": "I bought art supplies for my personal collection last week.", "label": "ok", "scenario": 523}
 {"a": "Roster records indicate you were on duty from 22:00 to 06:00.", "b": "I know I was here, but I wasn't supposed to be alone at night.", "label": "ok", "scenario": 523}
-{"a": "Sara Demir called you at 01:05 based on the log.", "b": "I don't know her very well and rarely talk to her.", "label": "ok", "scenario": 523}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't go there; I was home watching TV.", "label": "lie", "scenario": 524}
 {"a": "Phone records show a call from Sara Demir's line #A-17 at 01:05.", "b": "I got that call, but I didn't know her well.", "label": "ok", "scenario": 524}
 {"a": "The badge reader logs show you were inside the stadium security office at 22:15.", "b": "I went there to grab my bag after finishing my shift, but I didn't do anything wrong.", "label": "ok", "scenario": 524}
@@ -900,17 +891,16 @@
 {"a": "Phone records show a call from line #A-17 to Sara Demir at 01:05.", "b": "I didn't recognize that caller, but I don't always check who calls.", "label": "ok", "scenario": 531}
 {"a": "Records indicate you visited the museum gift shop between 22:00 and 23:00.", "b": "I stopped by there on my way home, but it wasn't long.", "label": "ok", "scenario": 531}
 {"a": "Badge reader logs show you exited the building at 22:55.", "b": "I went out for a quick smoke break, but I didn't stay long.", "label": "ok", "scenario": 531}
-{"a": "Logs from the ATM near the museum confirm you made a withdrawal at 22:20.", "b": "That must be someone else's card, I don't have one of those here.", "label": "lie", "scenario": 531}
 {"a": "Receipts from a local restaurant show you dined there at 22:15.", "b": "I ate there earlier, but I might have gone back later.", "label": "ok", "scenario": 531}
 {"a": "Roster for the night shift shows the suspect as the only person listed for the equipment room.", "b": "I usually work nights, but this week I was off.", "label": "lie", "scenario": 532}
 {"a": "Camera 1 shows the suspect near the barn entrance at 23:20.", "b": "I went there to get a snack for a friend.", "label": "ok", "scenario": 532}
 {"a": "Sara Demir mentioned talking to someone with a red jacket earlier that night.", "b": "I know Sara, but I wasn't wearing a jacket that night.", "label": "ok", "scenario": 532}
 {"a": "The suspect's phone was found near the damaged equipment.", "b": "My phone fell out of my pocket when I was helping my friend.", "label": "ok", "scenario": 532}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "Not me, I was home all night.", "label": "lie", "scenario": 534}
-{"a": "I got a call from Sara Demir's number at 01:05.", "b": "Sara? I don't really know her.", "label": "ok", "scenario": 534}
 {"a": "You used the kitchen phone at 23:30, which is recorded on line #A-17.", "b": "I just called the manager for permission to stay late.", "label": "ok", "scenario": 534}
 {"a": "Your badge was found near the loading bay along with the missing items.", "b": "It must have fallen out of my pocket while I was cooking.", "label": "ok", "scenario": 534}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I just went there to check on the bins.", "label": "ok", "scenario": 535}
+{"a": "Phone records show a call from line #A-17 to Sara Demir at 01:05.", "b": "I didn't know she had that number.", "label": "lie", "scenario": 535}
 {"a": "Roster shows you were scheduled to work alone that night.", "b": "My colleague usually helps me out occasionally, but this time, I did it alone.", "label": "ok", "scenario": 535}
 {"a": "Badge reader logs indicate you entered the storage room at 22:30.", "b": "I needed to get some cleaning supplies, but I couldn't find them until later.", "label": "ok", "scenario": 535}
 {"a": "Receipts show a purchase from a hardware store located near the farm at 23:00.", "b": "I needed to pick up some supplies for my own garden.", "label": "ok", "scenario": 535}
@@ -924,7 +914,6 @@
 {"a": "Roster entries indicate the suspect was assigned to work overtime on the night shift of the 16th.", "b": "I only worked my regular shift that day, I didn't do any overtime.", "label": "lie", "scenario": 544}
 {"a": "Logs show the suspect made a deposit at the bank's ATM machine at 14:45.", "b": "That wasn't me, I was out running errands at that time.", "label": "lie", "scenario": 544}
 {"a": "Badge readers show you entered the storage room at 22:17.", "b": "I went to the break room for a snack at that time.", "label": "lie", "scenario": 546}
-{"a": "Camera 3 captured a woman matching your description buying supplies at the loading dock at 00:35.", "b": "I was just grabbing some tissues from the supply closet then.", "label": "lie", "scenario": 546}
 {"a": "Phone records from line #B-927 show multiple calls to a pharmacy from your work phone on the night of the theft.", "b": "I had a few personal calls, I wasn't expecting anything suspicious.", "label": "ok", "scenario": 546}
 {"a": "Logs show you processed a receipt for an unusual amount just before the theft.", "b": "It was a customer's request, I couldn't refuse.", "label": "ok", "scenario": 546}
 {"a": "Witnesses reported seeing you at the coffee machine near the exit at 23:30.", "b": "I was just getting a drink before going to my car.", "label": "ok", "scenario": 546}
@@ -938,6 +927,7 @@
 {"a": "The mall’s badge reader logs show you entered the restricted area of the loading dock at 23:45.", "b": "I needed to get a package out; it was a mistake to go in that area.", "label": "ok", "scenario": 548}
 {"a": "Receipts from the local convenience store show purchases made at 23:50 by someone using your credit card.", "b": "It could have been anyone; I didn't use my card that night.", "label": "lie", "scenario": 548}
 {"a": "Roster logs show you were in the lounge from 22:00 to 23:00.", "b": "I was there, but I left before 22:00.", "label": "lie", "scenario": 549}
+{"a": "Phone records indicate you made a call to line #A-17 at 01:15.", "b": "I got a call, but I wasn’t on that line.", "label": "lie", "scenario": 549}
 {"a": "Camera 3 captured a person wearing your coat near the stairwell at 23:30.", "b": "I wasn’t wearing my coat there.", "label": "lie", "scenario": 549}
 {"a": "Log files indicate you swiped into the building with your badge at 23:00.", "b": "I might have, but I forgot which building that was.", "label": "ok", "scenario": 549}
 {"a": "Receipts show you used the building’s ATM at 23:20.", "b": "I needed cash, but it wasn’t for the burglary.", "label": "ok", "scenario": 549}
@@ -976,6 +966,7 @@
 {"a": "Video footage captures two figures near the burning site at 22:55.", "b": "I was talking to John, but we went there by accident and left quickly.", "label": "ok", "scenario": 569}
 {"a": "Call log from the construction site shows a conversation with Sara Demir at 01:05.", "b": "I don't recognize her number, but I don't always check who calls me.", "label": "ok", "scenario": 569}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't there, I was in the kitchen all night.", "label": "lie", "scenario": 571}
+{"a": "Phone records show a call from Sara Demir's line #A-17 at 01:05.", "b": "Oh, that must have been someone else, I don't know her.", "label": "lie", "scenario": 571}
 {"a": "The roster shows you were signed out at 22:00 to clean the utensils.", "b": "I might have taken a bit longer, but I did get those done.", "label": "ok", "scenario": 571}
 {"a": "The badge reader logs indicate you entered the storage room alone at 21:30.", "b": "I needed to check the inventory, it’s my job to do that.", "label": "ok", "scenario": 571}
 {"a": "The kitchen receipts list you as the preparer of the special dishes on the 19th.", "b": "I did make those dishes, but I was sick that night.", "label": "ok", "scenario": 571}
@@ -987,6 +978,7 @@
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "That could be me, but I was there just to drop off some things I picked up for someone else.", "label": "ok", "scenario": 573}
 {"a": "Line #A-17 calls your badge reader at 02:15.", "b": "I wasn't expecting any calls at that hour. Maybe someone forgot to turn their phone off.", "label": "ok", "scenario": 573}
 {"a": "Badge reader logs show you were at the supply closet at 23:15.", "b": "I wasn't there, I was home all night.", "label": "lie", "scenario": 575}
+{"a": "Phone records indicate you received a call from Sara Demir at 01:05.", "b": "I swear I don't know who she is.", "label": "lie", "scenario": 575}
 {"a": "Roster logs confirm you were scheduled to work the night shift on March 15th.", "b": "That's incorrect, I only worked day shifts.", "label": "lie", "scenario": 575}
 {"a": "You picked up a receipt at the vending machine by the nurses' station at 22:30.", "b": "I get snacks there sometimes.", "label": "ok", "scenario": 575}
 {"a": "You were seen leaving the parking garage with a bag at 23:55.", "b": "It was just some cleaning supplies, nothing else.", "label": "ok", "scenario": 575}
@@ -998,7 +990,6 @@
 {"a": "The gym's badge reader records entry and exit at 22:15.", "b": "I might have forgotten to swipe my badge.", "label": "ok", "scenario": 580}
 {"a": "Logs show a call from Sara's line #A-17 at 01:05.", "b": "I don't know Sara well.", "label": "ok", "scenario": 580}
 {"a": "Phone records indicate a call from the suspect's phone to a known pharmacy's number at 23:30.", "b": "Maybe I did make a call, but it could have been about work.", "label": "ok", "scenario": 580}
-{"a": "Roster shows the suspect clocked out of their shift at 22:30.", "b": "I had to stay late for a reason, but I left on time.", "label": "lie", "scenario": 580}
 {"a": "Receipts list a purchase from a nearby convenience store by the suspect's card at 23:15.", "b": "I just went there to pick up some snacks, nothing else.", "label": "ok", "scenario": 580}
 {"a": "The badge reader records show you entered the secure area at 14:20.", "b": "I don't think I went into the secure area today.", "label": "lie", "scenario": 589}
 {"a": "Camera 4 clearly shows a figure in a green coat near the loading dock at 23:30.", "b": "There was no one there when I passed by.", "label": "lie", "scenario": 589}
@@ -1038,6 +1029,7 @@
 {"a": "Security footage shows a person matching the suspect’s description left the building at 22:30.", "b": "I had a late appointment.", "label": "ok", "scenario": 609}
 {"a": "Log entries indicate the receptionist logged out of the computer system at 21:30.", "b": "I signed off after my shift ended.", "label": "ok", "scenario": 609}
 {"a": "Camera 4 captures a person in the parking lot at 22:15.", "b": "I go for walks after work sometimes.", "label": "ok", "scenario": 609}
+{"a": "Line #A-17 records a call from Sara Demir's number at 01:05.", "b": "I didn't make that call, I barely know Sara.", "label": "lie", "scenario": 610}
 {"a": "Receipts from a local café show a purchase made around the time of the forgery.", "b": "I stopped there for coffee, but I didn't know anything about the documents.", "label": "ok", "scenario": 610}
 {"a": "Security footage captures someone matching the suspect's description near the casino entrance at 21:50.", "b": "I was just grabbing some takeout on my way home from class.", "label": "ok", "scenario": 610}
 {"a": "Log files show the suspect logged into the casino's computer system at 23:15.", "b": "I needed to enter some data for the class project I'm working on.", "label": "ok", "scenario": 610}
@@ -1077,9 +1069,7 @@
 {"a": "Log entries indicate you were working on the garage doors of car 802 from 23:00 to 00:00.", "b": "I was there for most of the night, but I can't remember what I was doing every minute.", "label": "ok", "scenario": 631}
 {"a": "Records from the badge reader show you entered the parking lot at 00:05 and exited at 01:30.", "b": "I had to take care of some personal matters after finishing work.", "label": "ok", "scenario": 631}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "It must have been someone else, I was in the office all night.", "label": "lie", "scenario": 632}
-{"a": "Roster records show you were listed to work the night shift on April 15th.", "b": "I usually worked nights, but I don’t recall being scheduled that day.", "label": "lie", "scenario": 632}
 {"a": "Security footage captures you near the back door during your break at 23:15.", "b": "I take my breaks outside sometimes, especially when it’s cold in here.", "label": "ok", "scenario": 632}
-{"a": "Logs show Sara Demir called your line at 01:05.", "b": "I don’t know that person, she doesn’t work here.", "label": "ok", "scenario": 632}
 {"a": "Records show a payment from the finance department to your personal account on April 14th.", "b": "I probably didn’t notice it, it could have been a mistake.", "label": "ok", "scenario": 632}
 {"a": "Phone records show a call from Sara Demir's line #A-17 at 01:05.", "b": "That number isn't mine, I don't know her.", "label": "lie", "scenario": 634}
 {"a": "Roster confirms you were off-duty after 22:00 that night.", "b": "Yeah, I was at home most of the evening, though I might have run out for a quick errand.", "label": "ok", "scenario": 634}
@@ -1096,13 +1086,11 @@
 {"a": "Log entries indicate you were at the factory's main gate at 22:10.", "b": "I arrived at the factory first to pick up a passenger there.", "label": "ok", "scenario": 636}
 {"a": "Badge reader logs show Sarah Nelson swiped her badge at 22:15.", "b": "I usually go home around 10, but I might have been late that night.", "label": "ok", "scenario": 638}
 {"a": "Line #A-17 shows a call from Mike Thompson’s number at 02:00.", "b": "I didn’t make any calls that night, I was asleep until morning.", "label": "lie", "scenario": 638}
-{"a": "Phone records reveal a call between the suspect and Sara Demir at 01:10.", "b": "I don't know why our phones would ring at that hour, we’re not close.", "label": "ok", "scenario": 638}
 {"a": "Receipts from a local café show a purchase made by the suspect at 00:30.", "b": "I do visit that café occasionally, but I wouldn't have been there that night.", "label": "lie", "scenario": 638}
 {"a": "The badge reader log shows your badge was scanned at the hospital loading dock at 23:40.", "b": "Not sure, I usually park downtown.", "label": "ok", "scenario": 643}
 {"a": "Camera footage from 23:45 shows a person fitting your description carrying a toolbox near the medical supply room.", "b": "I had to go to the bathroom, it was a bit late.", "label": "ok", "scenario": 643}
 {"a": "Phone records show you received a call from Sara Demir at 01:05, asking for a ride to the hospital.", "b": "Sara? I don't know her, I haven't seen her in years.", "label": "lie", "scenario": 643}
 {"a": "The security camera captured someone in a red jacket entering the hospital at 23:30, matching your jacket size.", "b": "I wear a lot of red jackets, this doesn’t prove anything.", "label": "ok", "scenario": 643}
-{"a": "Line #A-17 shows a text received at 02:15.", "b": "I don't recall sending any texts last night.", "label": "lie", "scenario": 644}
 {"a": "Camera 2 shows a man in a blue shirt entering the loading bay at 23:00.", "b": "I was working until then, but I couldn't have been there.", "label": "lie", "scenario": 644}
 {"a": "Camera 1 shows you walking past the cash register at 01:30.", "b": "I needed to check something quick, but I didn't take any money.", "label": "ok", "scenario": 644}
 {"a": "Receipts from the till show $200 missing since your last shift.", "b": "I didn't touch the till, but I can't explain the missing money.", "label": "ok", "scenario": 644}
@@ -1111,6 +1099,7 @@
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was in the office, which is on the other side of the building.", "label": "lie", "scenario": 652}
 {"a": "Roster records show you were present during the shift change at 18:00.", "b": "I was there, but I wasn't involved in anything suspicious.", "label": "ok", "scenario": 652}
 {"a": "Badge reader logs indicate you entered the parking garage alone at 21:30.", "b": "I might have gone there to check on my personal belongings.", "label": "ok", "scenario": 652}
+{"a": "Phone records confirm you received a call from Mike Thompson at 00:05.", "b": "I don't recognize this name; I don't know anyone named Mike.", "label": "lie", "scenario": 652}
 {"a": "Video footage from Camera 5 shows a figure entering the break room at 22:15.", "b": "I was in the break room around that time for a coffee break.", "label": "ok", "scenario": 652}
 {"a": "Receipts show you purchased a snack at the vending machine at 22:45.", "b": "I was hungry and needed a snack for the late night work.", "label": "ok", "scenario": 652}
 {"a": "Records log a message sent from your work phone to Sara's at 23:30.", "b": "I don't recall sending that message; I might have been distracted while typing.", "label": "ok", "scenario": 652}
@@ -1124,7 +1113,6 @@
 {"a": "Log entries show the suspect performed routine maintenance on the HVAC system at 18:30.", "b": "I was busy fixing a car at that time.", "label": "lie", "scenario": 654}
 {"a": "Camera footage at the hotel loading dock shows a man in a blue mechanic’s uniform at 22:45.", "b": "I was at home eating dinner at that time.", "label": "lie", "scenario": 654}
 {"a": "Badge reader records show the suspect entered the server room at 23:30.", "b": "I went to check on the server occasionally during the night shift.", "label": "ok", "scenario": 654}
-{"a": "Call logs show the suspect had a conversation with Sara Demir on her phone line at 01:15.", "b": "I didn't recognize her voice and don’t know her well.", "label": "ok", "scenario": 654}
 {"a": "Roster records confirm you were present at the warehouse during the night shift.", "b": "I was there, but I didn’t do anything illegal, I swear.", "label": "ok", "scenario": 658}
 {"a": "Logs indicate you sent a message to 'Sara' asking about the warehouse's layout.", "b": "I thought it might help me get better at my job.", "label": "ok", "scenario": 658}
 {"a": "Security footage clearly shows a red jacket at the loading dock at 23:40.", "b": "I sometimes wear a jacket of that color, but I wasn’t there.", "label": "ok", "scenario": 658}
@@ -1142,7 +1130,6 @@
 {"a": "Phone records show a call to John Doe's line at 02:30.", "b": "I didn't make any calls that night.", "label": "lie", "scenario": 664}
 {"a": "Logs show you failed to clock out at 23:50 as expected.", "b": "I forgot to punch out, sorry about that.", "label": "ok", "scenario": 664}
 {"a": "Roster records state that you were scheduled for the late shift on the night of the fire.", "b": "Yes, that's right, but I was just there for a few hours.", "label": "ok", "scenario": 664}
-{"a": "Sara Demir's security camera footage at 01:05 shows her calling the security desk, but no one answered.", "b": "I never spoke to Sara, I don't know her.", "label": "ok", "scenario": 664}
 {"a": "The fire started shortly after you locked up the premises at 22:00.", "b": "I did my job and left on time, but I can't control what happened afterwards.", "label": "ok", "scenario": 664}
 {"a": "Badge readers show the night guard was in the back room at 02:15.", "b": "I was in my office, which is in the front of the pharmacy.", "label": "lie", "scenario": 665}
 {"a": "Log entries show the guard reported being unable to reach the pharmacy manager at 01:30.", "b": "I don't really use my phone much after work.", "label": "ok", "scenario": 665}
@@ -1159,6 +1146,7 @@
 {"a": "Badge reader logs indicate you were in the jewelry section at 22:55.", "b": "I was just passing through to check on something for my friend.", "label": "ok", "scenario": 671}
 {"a": "Roster entries show you were scheduled for the night shift on the day of the burglary.", "b": "I was there, but I swear I didn't do anything wrong.", "label": "ok", "scenario": 671}
 {"a": "Security footage from Camera 1 shows a suspicious activity near the back door at 23:20.", "b": "That's odd, I hadn't noticed any activity there before.", "label": "ok", "scenario": 671}
+{"a": "Phone records show you sent a text to Sara Demir at 01:10.", "b": "She must have gotten it mixed up with another number, I don't text her.", "label": "lie", "scenario": 671}
 {"a": "Your car was seen driving near the jewelry store at 23:00.", "b": "I was just dropping off a customer nearby, I left quickly after.", "label": "ok", "scenario": 671}
 {"a": "Logbook entries show you signed out at 22:30, matching your work schedule that evening.", "b": "Yes, I signed out, but then I had to stay late to fix a customer's car.", "label": "ok", "scenario": 671}
 {"a": "The camera footage shows the suspect entering the kitchen at 10:00 AM.", "b": "I didn't go into the kitchen today.", "label": "lie", "scenario": 672}
@@ -1225,7 +1213,6 @@
 {"a": "Badge readers show someone entered the secure area with you at 02:15.", "b": "No, I was here alone all night.", "label": "lie", "scenario": 700}
 {"a": "Receipts from a local diner show you bought coffee from there at 23:00.", "b": "I didn't buy anything, I was at the office studying the logs.", "label": "lie", "scenario": 700}
 {"a": "Rosters list you working overtime on the night shift.", "b": "Yes, I did have an overtime shift that night.", "label": "ok", "scenario": 700}
-{"a": "Phone records show you called Sara Demir at 01:05.", "b": "I don't know Sara, maybe she called me by mistake.", "label": "ok", "scenario": 700}
 {"a": "Log entries mention you worked with Jack Miller on a critical job that night.", "b": "Jack and I had a meeting, but we were just talking about the day's tasks.", "label": "ok", "scenario": 700}
 {"a": "Witnesses report seeing you near the chemical storage area at 23:50.", "b": "I walked past there, but I wasn't doing anything suspicious.", "label": "ok", "scenario": 700}
 {"a": "The suspect’s fingerprints were found on the stolen phone case.", "b": "I touched it briefly when helping a patient.", "label": "ok", "scenario": 701}
@@ -1319,7 +1306,6 @@
 {"a": "Security footage from Camera 3 shows your silhouette near the exit at 23:30.", "b": "I went outside to get a breath of fresh air. I didn't go far.", "label": "ok", "scenario": 739}
 {"a": "Your phone records show a text exchange with Mike Jones about train times at 22:45.", "b": "Mike and I sometimes discuss work stuff. It's common.", "label": "ok", "scenario": 739}
 {"a": "Receipts in your wallet match those from a local convenience store around 23:20.", "b": "I picked up some snacks before heading home. I like to snack at night.", "label": "ok", "scenario": 739}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was just in the office around the corner.", "label": "lie", "scenario": 741}
 {"a": "Records show you received a payment of $1,500 on the 15th.", "b": "I've never handled any payments, that's not my job.", "label": "lie", "scenario": 741}
 {"a": "Logs show you accessed the financial software between 19:00 and 20:00 on the 15th.", "b": "I was just checking something for my co-worker.", "label": "ok", "scenario": 741}
 {"a": "Receipts indicate you bought a lot of cashmere scarves recently.", "b": "Yeah, I like to treat myself to nice things.", "label": "ok", "scenario": 741}
@@ -1339,7 +1325,6 @@
 {"a": "Camera 3 captured someone wearing a black hoodie leaving the building at 23:55.", "b": "I got dressed in a hurry and might have left around that time.", "label": "ok", "scenario": 755}
 {"a": "Logs show a vehicle with a red license plate left the parking lot at 23:30.", "b": "I usually park further away and sometimes use a different exit.", "label": "ok", "scenario": 755}
 {"a": "Receipts from the snack bar match your fingerprint on the counter at 23:45.", "b": "I often buy snacks there when I stay late.", "label": "ok", "scenario": 755}
-{"a": "Sara Demir’s phone records show a call from you at 01:15.", "b": "I don’t know this Sara, but maybe she confused me with someone else.", "label": "ok", "scenario": 757}
 {"a": "Your fingerprints were found on the steering wheel of the stolen car.", "b": "My gloves must have slipped while I was driving my own car nearby.", "label": "ok", "scenario": 757}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "Not me, I was home watching TV all night.", "label": "lie", "scenario": 758}
 {"a": "Phone records indicate a call from Sara Demir's number at 01:05.", "b": "I haven't talked to her in weeks.", "label": "lie", "scenario": 758}
@@ -1352,6 +1337,7 @@
 {"a": "Receipts in the kitchen show you signed off on inventory at 11 PM.", "b": "I did sign off, but I don't remember what was in there specifically.", "label": "ok", "scenario": 759}
 {"a": "Log files show a call from Sara Demir's number at 01:05 AM.", "b": "I don't know this Sara person; I never talked to her.", "label": "lie", "scenario": 759}
 {"a": "Camera 4 in the kitchen area shows you leaving through the back door at 11:20 PM.", "b": "I had a late delivery to make; I left to pick it up.", "label": "ok", "scenario": 759}
+{"a": "Phone records indicate the suspect received a call from Sara Demir's number at 01:05.", "b": "I don't know that person; we must have a mix-up.", "label": "lie", "scenario": 762}
 {"a": "Badge reader logs show the suspect entered the ferry terminal at 23:15.", "b": "I went there to get a drink, but didn't stay long.", "label": "ok", "scenario": 766}
 {"a": "Phone records indicate a call from line #A-17 at 23:00.", "b": "That was probably my sister, she sometimes calls late at night.", "label": "ok", "scenario": 766}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I saw someone wearing a red jacket, but I wasn't carrying anything.", "label": "ok", "scenario": 766}
@@ -1387,7 +1373,6 @@
 {"a": "Security footage shows two people loading items into a van near the loading dock at 23:30.", "b": "I was in the back office all night, so I couldn't have done that.", "label": "lie", "scenario": 785}
 {"a": "Receipts from the coffee shop confirm a purchase made by Tom at 23:20.", "b": "I did buy coffee there, but I didn't steal anything.", "label": "ok", "scenario": 785}
 {"a": "Camera 1 shows the loading dock area empty at 23:40.", "b": "I was on my way to the break room at that time, I might have passed by unseen.", "label": "ok", "scenario": 785}
-{"a": "Phone records show a text message sent from the cashier's phone to 'Mike' at 01:00.", "b": "I didn't send any messages last night, but Mike isn't someone I talk to much anyway.", "label": "ok", "scenario": 785}
 {"a": "The badge reader shows you entered the lab at 19:00.", "b": "I only work here from 14:00 to 18:00.", "label": "lie", "scenario": 787}
 {"a": "Roster shows you were scheduled to stay until 23:00.", "b": "I had to finish up some paperwork and didn't leave until after everyone else did.", "label": "ok", "scenario": 787}
 {"a": "Logs from the server room reveal someone accessed it at 22:55.", "b": "I might have seen someone there earlier in the day.", "label": "ok", "scenario": 787}
@@ -1403,11 +1388,9 @@
 {"a": "Records show a call from Sara Demir's number at 01:05.", "b": "I got a call from her, but I wasn't involved in anything illegal.", "label": "ok", "scenario": 792}
 {"a": "Badge reader logs indicate you entered the security office at 22:55.", "b": "Not that I remember. It happens sometimes when I forget my keycard.", "label": "ok", "scenario": 792}
 {"a": "Camera footage captures a figure in a hoodie near the loading dock at 23:35.", "b": "That could be anyone. There's a lot of movement at night.", "label": "ok", "scenario": 792}
-{"a": "Roster entries show you were on duty from 19:00 to 22:00.", "b": "I thought I was off today.", "label": "lie", "scenario": 794}
 {"a": "Badge reader logs confirm you were in the kitchen at 22:05.", "b": "I was there, but only to grab a drink.", "label": "ok", "scenario": 794}
 {"a": "Records show you received a call from Sara Demir at 01:05.", "b": "I don’t know her well, I probably answered her friend’s number by mistake.", "label": "ok", "scenario": 794}
 {"a": "Camera footage clearly shows two people leaving the kitchen together at 22:30.", "b": "I had a meeting with another intern, we left together.", "label": "ok", "scenario": 794}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was home, I have my word.", "label": "lie", "scenario": 796}
 {"a": "The evidence log shows the suspect performed maintenance on the cash register at 19:00.", "b": "That’s possible, I work there.", "label": "ok", "scenario": 796}
 {"a": "Sara Demir called the suspect’s phone at 01:05 from her usual number.", "b": "I don’t recognize that number and I’m not friends with her.", "label": "lie", "scenario": 796}
 {"a": "Badge reader logs show the suspect entered the kitchen at 22:00.", "b": "I might have gone in there, I can’t swear to it.", "label": "ok", "scenario": 796}
@@ -1456,7 +1439,6 @@
 {"a": "A receipt was found in your pocket from the cafe near the mall entrance.", "b": "I stopped there for a quick coffee break before heading to the mall.", "label": "ok", "scenario": 817}
 {"a": "Camera footage captures you wearing a mask when delivering packages at 22:15.", "b": "I didn't take off my mask because it was cold outside.", "label": "ok", "scenario": 817}
 {"a": "Phone line #A-17 showed multiple calls to the supplier around the time of the theft.", "b": "I was discussing an emergency shipment with the supplier for the company.", "label": "ok", "scenario": 817}
-{"a": "Badge reader logs show the suspect entered the loading bay at 23:00.", "b": "I was already inside the kitchen preparing for the next day's shift when the incident occurred.", "label": "lie", "scenario": 818}
 {"a": "Camera footage clearly shows a man in a chef's coat leaving the loading dock with the necklace at 23:30.", "b": "I was only in the kitchen and never left during my break.", "label": "lie", "scenario": 818}
 {"a": "Receipts show the suspect bought the necklace from a local store on the same day it went missing.", "b": "I bought that necklace last year and have had it all along.", "label": "lie", "scenario": 818}
 {"a": "Roster for the night shift shows the suspect was the only person in the loading bay from 22:00 to 02:00.", "b": "I've been working here for years, so I know the schedule well.", "label": "ok", "scenario": 818}
@@ -1467,7 +1449,6 @@
 {"a": "Roster data shows a driver named Mike was rostered at the jewelry store on July 6th.", "b": "Mike and I agreed to switch shifts that day.", "label": "ok", "scenario": 820}
 {"a": "Badge reader logs show a person entered the finance office at 09:30.", "b": "I was in my office all morning.", "label": "lie", "scenario": 821}
 {"a": "Receipts from the coffee shop show a purchase made on Tuesday by the suspect’s card.", "b": "I was at the gym on Tuesday, which is in a different city.", "label": "lie", "scenario": 821}
-{"a": "Sara Demir called the suspect from her private line at 03:00.", "b": "I don’t really talk to her much, so it probably wasn’t me.", "label": "ok", "scenario": 821}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't wearing a red jacket, it must have been someone else.", "label": "lie", "scenario": 826}
 {"a": "Roster for the night shows you were at the restaurant from 22:00 to 01:00.", "b": "I was there, but I didn’t do anything wrong.", "label": "ok", "scenario": 826}
 {"a": "Badge reader logs indicate you entered the restaurant kitchen at 23:00.", "b": "I needed to check on something, but I didn’t take anything.", "label": "ok", "scenario": 826}
@@ -1478,7 +1459,6 @@
 {"a": "The receipt in the finance department matches your handwriting and time-stamped for 17:00.", "b": "I went to the finance office to get a copy of my pay stub.", "label": "ok", "scenario": 831}
 {"a": "The logs indicate you were on the phone line #B-23 from 23:30 to 00:30.", "b": "I had a late meeting and made some calls during that time.", "label": "ok", "scenario": 831}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't there, I was home watching TV.", "label": "lie", "scenario": 832}
-{"a": "Sara Demir called you from her personal line at 01:05.", "b": "I don’t know her that well; we never worked together.", "label": "ok", "scenario": 832}
 {"a": "Badge reader records show you were present in the storage area between 22:30 and 23:00.", "b": "I was just checking inventory levels, not anything else.", "label": "ok", "scenario": 832}
 {"a": "Phone record shows a call from line #A-17 at 23:30.", "b": "I didn't make any calls last night.", "label": "lie", "scenario": 833}
 {"a": "Camera 1 captures a person matching your description near the exit at 23:45.", "b": "I was just leaving early, no funny business.", "label": "ok", "scenario": 833}
@@ -1513,7 +1493,6 @@
 {"a": "Security footage shows two people leaving the station together at 1:15 AM.", "b": "It was my coworker and me, but we were going to get coffee.", "label": "ok", "scenario": 845}
 {"a": "Receipts from a local convenience store list purchases made at 00:20 by someone using your badge.", "b": "I might have grabbed a snack on my way home.", "label": "ok", "scenario": 845}
 {"a": "Records show you received a text message from an unknown number at 12:45.", "b": "I sometimes check my messages late at night.", "label": "ok", "scenario": 845}
-{"a": "Receipts from a nearby convenience store show purchases made by a person matching the suspect's description at 20:15.", "b": "I was studying in the library until then.", "label": "lie", "scenario": 846}
 {"a": "Camera footage captures a person in a hoodie and jeans walking out of the office with a document at 22:00.", "b": "I never left my dorm that night.", "label": "lie", "scenario": 846}
 {"a": "Roster records show the suspect was scheduled for a study group at the library from 19:00 to 21:00.", "b": "I might have been late for that meeting.", "label": "ok", "scenario": 846}
 {"a": "Security camera at the loading dock shows a figure in a green coat around 23:00.", "b": "That area looks suspicious to me.", "label": "ok", "scenario": 846}
@@ -1524,7 +1503,6 @@
 {"a": "Receipts list you as the last to handle the shipment in the office on the 5th.", "b": "I swear I finished that task early and left immediately.", "label": "lie", "scenario": 848}
 {"a": "The security logs indicate you accessed the loading dock area after hours.", "b": "I might have, but I needed to check something urgent.", "label": "ok", "scenario": 848}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't there, I was cleaning the restrooms then.", "label": "lie", "scenario": 850}
-{"a": "Records show a call from Sara Demir's number at 01:05.", "b": "I don't know Sara well, so probably didn't talk to her.", "label": "ok", "scenario": 850}
 {"a": "Log shows the equipment in Bay 5 wasn't maintained at 16:00.", "b": "Not that I remember, but maybe someone else did it while I was busy.", "label": "ok", "scenario": 850}
 {"a": "Phone records show you were talking on Line #A-17 with someone at 22:30.", "b": "That might be my wife, but I can't recall right now.", "label": "ok", "scenario": 850}
 {"a": "Receipts show you bought tools from the factory store at 18:45.", "b": "Sure, but I needed those tools for my home projects.", "label": "ok", "scenario": 850}
@@ -1571,7 +1549,6 @@
 {"a": "Security footage captures you exiting through the staff door at 23:45.", "b": "That must be the side door I use after work.", "label": "ok", "scenario": 873}
 {"a": "Log entries indicate you never refilled the copier toner on your scheduled day.", "b": "I'm sure someone else took care of it, I'm not always perfect.", "label": "ok", "scenario": 873}
 {"a": "Receipts show a purchase of cleaning supplies from the casino's store at 22:30.", "b": "I bought a few things for my next shift, it's common practice.", "label": "ok", "scenario": 873}
-{"a": "Phone records show a call from Sara Demir's line #A-17 at 01:05.", "b": "I don't remember making any calls that night.", "label": "lie", "scenario": 875}
 {"a": "Sara Demir said she called you around 01:00.", "b": "I do know Sara, but we didn’t discuss anything about the car.", "label": "ok", "scenario": 875}
 {"a": "Phone records show text messages exchanged between you and Mike at midnight.", "b": "Mike sent me a joke, we talk often.", "label": "ok", "scenario": 875}
 {"a": "You mentioned something about a blue pen to a co-worker on the day of the incident.", "b": "I use blue pens all the time. Maybe I talked about work.", "label": "ok", "scenario": 878}
@@ -1587,6 +1564,7 @@
 {"a": "Witnesses report seeing a person matching your description near the scene at 23:00.", "b": "I was nearby, but I swear I didn't go inside the building.", "label": "ok", "scenario": 884}
 {"a": "Call logs from your line #A-17 show a brief call to another nurse at 01:30.", "b": "Yes, I called a colleague, but it wasn't about anything suspicious.", "label": "ok", "scenario": 884}
 {"a": "Video footage captures someone entering the station's storage area at 23:30.", "b": "I needed to retrieve supplies for the morning shift.", "label": "ok", "scenario": 885}
+{"a": "Phone records indicate a call from Sara Demir's number at 01:05.", "b": "I don't know why there would be a call from her; I don't have her number.", "label": "lie", "scenario": 886}
 {"a": "Roster entries confirm you were scheduled to work the night shift from 22:00 to 06:00.", "b": "I was busy, but I didn't do anything wrong.", "label": "ok", "scenario": 886}
 {"a": "Receipts show you bought a coffee from the restaurant's coffee shop at 22:15.", "b": "I was tired and needed a caffeine boost. It was just a small cup.", "label": "ok", "scenario": 886}
 {"a": "Camera footage shows two people entering the kitchen together at 23:45.", "b": "My coworker was with me, but I didn't see who else might have been there with us.", "label": "ok", "scenario": 886}
@@ -1596,6 +1574,7 @@
 {"a": "You purchased a train ticket to the next city at 23:50.", "b": "I needed to run some personal errands before my shift.", "label": "ok", "scenario": 890}
 {"a": "The laptop receipt shows it was last seen near the train's baggage area.", "b": "Maybe someone else picked it up.", "label": "ok", "scenario": 890}
 {"a": "Badge reader logs show you were on your shift from 22:00 to 06:00.", "b": "I was done by midnight, so I must have gone home earlier.", "label": "lie", "scenario": 892}
+{"a": "Phone records indicate you received a call from Michael Johnson at 01:30.", "b": "I don't know who that is.", "label": "lie", "scenario": 892}
 {"a": "Roster records confirm you were scheduled to work that night.", "b": "Yeah, but I was working hard and didn't have much time for distractions.", "label": "ok", "scenario": 892}
 {"a": "Sara Demir called you at 01:05.", "b": "I don't remember her number.", "label": "ok", "scenario": 892}
 {"a": "Log files indicate your taxi left the parking lot at 02:30.", "b": "That's impossible, I was still there.", "label": "lie", "scenario": 892}
@@ -1616,7 +1595,6 @@
 {"a": "Witnesses say they saw a man fitting your description in the vicinity of the nightclub at 01:00.", "b": "I saw someone similar to me, so I thought it was me.", "label": "ok", "scenario": 904}
 {"a": "Your phone was found near the scene with a trace of the victim's DNA on it.", "b": "I use my phone everywhere, so there’s a chance it could have touched anything.", "label": "ok", "scenario": 904}
 {"a": "Your rosters show you were on duty from 22:00 to 06:00 on 02/16/23.", "b": "I just checked my notes and didn't find anything about a break-in.", "label": "ok", "scenario": 905}
-{"a": "Camera 1 captured a figure wearing a red jacket near the loading bay at 23:20.", "b": "I couldn't have been there; I was reviewing reports in my office.", "label": "lie", "scenario": 905}
 {"a": "Your badge reader entry log for 02/16/23 indicates you arrived at 07:30.", "b": "I usually get there around that time, but sometimes I arrive a bit later.", "label": "ok", "scenario": 905}
 {"a": "Roster for tonight shows you were supposed to be on the night shift.", "b": "I know, but I've been having some personal issues recently.", "label": "ok", "scenario": 906}
 {"a": "Camera footage captures a red jacket at the loading area where the necklace was taken.", "b": "There's always a lot of traffic there; I saw someone wearing a red jacket.", "label": "ok", "scenario": 906}
@@ -1638,7 +1616,7 @@
 {"a": "Sara Demir's number is listed in the manager's contacts on their phone.", "b": "We've worked on a few projects together, so I have her number.", "label": "ok", "scenario": 915}
 {"a": "Badge reader records show the suspect entered the bakery at 09:45.", "b": "I didn't go into the bakery today.", "label": "lie", "scenario": 920}
 {"a": "Camera 3 captures a taxi driven by the suspect near the bakery at 15:00.", "b": "I was picking up a friend at the airport at that time.", "label": "lie", "scenario": 920}
-{"a": "Records show a call from Sara Demir's number at 13:00.", "b": "I don't know who that is; I haven't met her before.", "label": "ok", "scenario": 920}
+{"a": "Phone calls between the suspect and Camera Shop are logged at 14:20.", "b": "I needed to fix my car last week, so I called them then.", "label": "ok", "scenario": 920}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't go to the loading dock that night.", "label": "lie", "scenario": 922}
 {"a": "Badge reader logs indicate the suspect entered the warehouse at 22:30.", "b": "I went there to pick up some documents I left earlier.", "label": "ok", "scenario": 922}
 {"a": "Roster logs confirm the suspect was last seen near the maintenance room at 23:00.", "b": "I just stopped by to check on something.", "label": "ok", "scenario": 922}
@@ -1660,7 +1638,6 @@
 {"a": "Receipts show you purchased gasoline around midnight.", "b": "I was running errands and needed to fill up my car.", "label": "ok", "scenario": 928}
 {"a": "Camera footage captures you leaving through the back door at 00:15.", "b": "I left early because I was tired and needed to go home.", "label": "ok", "scenario": 928}
 {"a": "Phone records show a missed call from John Doe at 22:30.", "b": "I didn't receive any calls from him last night.", "label": "lie", "scenario": 928}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't see anyone there that night.", "label": "lie", "scenario": 930}
 {"a": "Records show you made a call from Sara Demir's number at 01:05.", "b": "I don't really talk to her much.", "label": "ok", "scenario": 930}
 {"a": "Log entries indicate you were at the warehouse at 22:30.", "b": "I was there, but I was just grabbing a drink.", "label": "ok", "scenario": 930}
 {"a": "Phone line #A-17 was used to call the warehouse from your cell at 22:00.", "b": "Maybe it was just a colleague using my phone.", "label": "ok", "scenario": 930}
@@ -1672,6 +1649,7 @@
 {"a": "Receipts from the dealership show a transaction at 23:00 for office supplies.", "b": "I might have picked up some stationery for the office.", "label": "ok", "scenario": 933}
 {"a": "Logs show you sent an email to the warehouse supervisor at 23:15 confirming shipment details.", "b": "I don't recall sending that email.", "label": "lie", "scenario": 933}
 {"a": "Camera footage captured a suspicious figure near the break room at 23:30.", "b": "I was just grabbing a snack from the vending machine next door.", "label": "ok", "scenario": 933}
+{"a": "Roster for the night shows you worked the night shift alone.", "b": "I usually work the night shift alone, but I was out getting groceries earlier today.", "label": "ok", "scenario": 936}
 {"a": "Badge reader logs show you entered the restricted area with someone else at 22:30.", "b": "I only went into the restricted area by myself tonight.", "label": "lie", "scenario": 936}
 {"a": "Logs indicate you accessed the secure server room at 01:00.", "b": "I have never been near the server room before.", "label": "lie", "scenario": 936}
 {"a": "Witnesses reported seeing you near the casino entrance at 00:55.", "b": "I was heading home and passed the casino on my route.", "label": "ok", "scenario": 936}
@@ -1706,6 +1684,7 @@
 {"a": "Camera footage shows a man in a blue shirt at the loading dock at 22:30, which matches the suspect's description.", "b": "That might have been my friend Mike, but he usually wears a red shirt.", "label": "ok", "scenario": 950}
 {"a": "Phone records indicate the suspect received a call from Sara Demir's number at 01:05.", "b": "I don't know Sara well, but I might have answered her call by mistake.", "label": "ok", "scenario": 950}
 {"a": "Roster shows the suspect was scheduled to work late and didn’t sign out until 23:55.", "b": "Yes, I was working late today because I had some extra deliveries to make.", "label": "ok", "scenario": 950}
+{"a": "Phone records show a call to the casino line #A-17 from Sara Demir's number at 01:05.", "b": "I don't know that number, I swear.", "label": "lie", "scenario": 953}
 {"a": "Badge reader logs indicate Sara Demir entered the casino at 22:15.", "b": "Sara? I don't know her from Adam.", "label": "ok", "scenario": 953}
 {"a": "Log files mention a security check with a cleaner at the loading dock at 23:00.", "b": "I was doing my rounds around that time.", "label": "ok", "scenario": 953}
 {"a": "Receipts show you bought cleaning supplies from the supermarket two days before the incident.", "b": "Yeah, I needed more supplies, but that's all I bought.", "label": "ok", "scenario": 953}
@@ -1756,7 +1735,6 @@
 {"a": "Your phone records show multiple calls to the university’s lost and found department.", "b": "I’ve been losing things recently, so I might have called them for my own items.", "label": "ok", "scenario": 980}
 {"a": "Camera footage shows a man in a green hoodie entering the gym vault at 22:30.", "b": "I couldn’t have done that because I was at home all night.", "label": "lie", "scenario": 983}
 {"a": "Badge reader logs show the suspect swiped their badge in and out of the restricted area at 23:45.", "b": "I didn’t go near that area, I’m positive.", "label": "lie", "scenario": 983}
-{"a": "Sara Demir's number called the gym at 01:05.", "b": "I barely know Sara, we’ve only talked once or twice.", "label": "ok", "scenario": 983}
 {"a": "Receipts tied to the stolen equipment were found in the suspect’s car.", "b": "Those receipts could belong to someone else, I really don’t know.", "label": "ok", "scenario": 983}
 {"a": "A receipt from a local coffee shop lists a purchase made by the suspect at 08:45.", "b": "I needed a fresh cup of coffee to start my day.", "label": "ok", "scenario": 986}
 {"a": "Roster for today shows the suspect was scheduled for a mandatory meeting at 14:00.", "b": "I had some personal issues to attend to after work.", "label": "ok", "scenario": 986}
@@ -1800,7 +1778,6 @@
 {"a": "Log entries mention you were the last to leave the site at 23:30.", "b": "I was there around that time, but I wasn’t working; just checking things out.", "label": "ok", "scenario": 1015}
 {"a": "Evidence from the site suggests you wore gloves during the night shift.", "b": "I usually wear gloves when I do maintenance checks.", "label": "ok", "scenario": 1015}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "That must be someone else, I didn’t go there.", "label": "lie", "scenario": 1019}
-{"a": "Sara Demir called your number at 01:05.", "b": "I don’t know her very well, why would she call me?", "label": "ok", "scenario": 1019}
 {"a": "Your badge was used at the construction site at 21:45.", "b": "Maybe my colleague had it; I didn’t go there.", "label": "ok", "scenario": 1019}
 {"a": "You made a payment to Michael Green’s account on the day of the fire.", "b": "It’s possible; I might have needed his service.", "label": "ok", "scenario": 1019}
 {"a": "Receipts for gas show you filled up your car on the night of the incident.", "b": "I usually do that every few days, maybe by coincidence.", "label": "ok", "scenario": 1023}
@@ -1834,6 +1811,7 @@
 {"a": "Camera 3 captures a figure wearing Manager Jones' coat at the supply storage area at 11 PM.", "b": "Someone must have taken my coat, I didn't go near the supply room.", "label": "lie", "scenario": 1037}
 {"a": "Receipts from the hotel's convenience store show purchases made under Manager Jones' name around the time of the fire.", "b": "Those could have been a colleague using my card, I haven't been shopping in this store recently.", "label": "ok", "scenario": 1037}
 {"a": "Log files from the hotel's security system reveal Manager Jones accessed the fire control panel at 11:30 PM.", "b": "I needed to reset the system due to a false alarm, but it doesn't explain how the fire started.", "label": "ok", "scenario": 1037}
+{"a": "Phone records confirm you received a call from Sara Demir at 01:00.", "b": "I don't know that number.", "label": "lie", "scenario": 1040}
 {"a": "Camera footage captures someone leaving the bakery through the loading dock at 23:45, wearing a red jacket similar to yours.", "b": "That could be me, but I wasn't doing anything wrong.", "label": "ok", "scenario": 1040}
 {"a": "Call logs show you sent a text message to Sara Demir at 01:10.", "b": "I didn't send any messages today.", "label": "lie", "scenario": 1040}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't go near the loading area last night.", "label": "lie", "scenario": 1041}
@@ -1873,17 +1851,14 @@
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't there, I was home watching TV.", "label": "lie", "scenario": 1055}
 {"a": "Log books show you performed a service check at the loading dock at 23:45.", "b": "Yes, I did a quick check, but I didn't stay long.", "label": "ok", "scenario": 1055}
 {"a": "Phone records from line #A-17 show you called the gas station manager at 01:10.", "b": "That's possible, maybe I needed some supplies that night.", "label": "ok", "scenario": 1055}
-{"a": "The badge reader logs show that you entered the storage room at 22:30.", "b": "I think I went there earlier in the day.", "label": "lie", "scenario": 1058}
 {"a": "The logbook states that you were the last person to touch the necklace case at 21:45.", "b": "I might have touched it, but I wasn't the one who took it.", "label": "ok", "scenario": 1058}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "There was a delivery guy there, I remember him now.", "label": "ok", "scenario": 1058}
 {"a": "The receipt for the fish market purchase matches your signature and the time stamp is 22:50.", "b": "I bought some bait for my personal use, but I don't think it's related to the necklace.", "label": "ok", "scenario": 1058}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't go out that late.", "label": "lie", "scenario": 1061}
 {"a": "Line #A-17 made a call to the intern's number at 01:05.", "b": "That's odd; I wasn't expecting a call at that time.", "label": "ok", "scenario": 1061}
 {"a": "The intern's rosters show attendance at the secret project meetings on Monday and Wednesday.", "b": "I don't recall those specific days, but I do attend project meetings regularly.", "label": "ok", "scenario": 1061}
 {"a": "Receipts list purchases from the intern's account on the day of the leak.", "b": "I bought lunch that day, maybe they're mixed up.", "label": "ok", "scenario": 1061}
 {"a": "Phone records show a call to line #A-17 at 09:30.", "b": "I didn't get any calls this morning, officer.", "label": "lie", "scenario": 1063}
 {"a": "Receipts from the bank indicate a withdrawal of $500 on May 10th from the teller station.", "b": "Not sure what you mean, officer; I don't deal with much money at my desk.", "label": "ok", "scenario": 1063}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was at the break room having a snack during that time.", "label": "lie", "scenario": 1063}
 {"a": "Roster records show you were present at the front desk from 16:00 to 18:00.", "b": "I can’t say for certain; my memory isn't that good.", "label": "ok", "scenario": 1063}
 {"a": "Log files show you accessed the bank vault at 22:15.", "b": "I only handle front-desk duties; I wouldn't need to access the vault unless something unusual came up.", "label": "ok", "scenario": 1063}
 {"a": "Records show a payment from your personal account to a known forgery ring at 11:45.", "b": "I've never been involved with forgery, officer.", "label": "lie", "scenario": 1063}
@@ -1920,7 +1895,6 @@
 {"a": "Log entries show you delivered a package to the gallery at 19:30.", "b": "It’s possible, but I don’t recall delivering anything that day.", "label": "ok", "scenario": 1083}
 {"a": "Receipts from a coffee shop near the station confirm your visit at 20:15.", "b": "I was there for a meeting, but it ended before the gallery closed.", "label": "ok", "scenario": 1083}
 {"a": "Sara Demir's text message log confirms communication at 01:10.", "b": "I don't remember sending her any messages last night.", "label": "lie", "scenario": 1083}
-{"a": "Phone records show a text exchange with Mike Johnson during the night.", "b": "I didn't know Mike well, I saw his number once.", "label": "ok", "scenario": 1084}
 {"a": "Log entries indicate you finished cleaning the bar at 22:45.", "b": "Yes, I was cleaning, but it was mostly Sara doing it.", "label": "ok", "scenario": 1084}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was wearing a dark coat, so I wouldn't stand out.", "label": "ok", "scenario": 1084}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't go to the loading dock that night.", "label": "lie", "scenario": 1088}
@@ -1958,7 +1932,6 @@
 {"a": "Camera 3 caught a glimpse of a person matching your description near the front desk at 22:15.", "b": "I was on the second floor, but I saw someone who looked familiar.", "label": "ok", "scenario": 1103}
 {"a": "Badge reader logs show you entered the loading dock area after hours on the night of the theft.", "b": "I didn't go near the loading dock that night, officer.", "label": "lie", "scenario": 1105}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "That's probably just my friend Jack, he likes to wear red jackets.", "label": "ok", "scenario": 1105}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was just getting my car out of the garage and didn't go to the loading dock.", "label": "lie", "scenario": 1107}
 {"a": "Camera footage captures a man in a red jacket walking near the parking lot at 23:50.", "b": "I passed by the area while on my way home from work.", "label": "ok", "scenario": 1107}
 {"a": "Phone records indicate a call from line #A-17 at 01:00.", "b": "It could have been my assistant calling me back.", "label": "ok", "scenario": 1107}
 {"a": "Receipts show a transaction at the mall's snack bar at 23:30.", "b": "I bought snacks for the team after work, but I wasn't the only one there.", "label": "ok", "scenario": 1107}
@@ -1992,7 +1965,6 @@
 {"a": "Roster records show the suspect was assigned to drive from 22:00 to 00:30.", "b": "Yes, that’s correct; I was working the shift then.", "label": "ok", "scenario": 1124}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "There were usually a lot of people there after hours.", "label": "ok", "scenario": 1124}
 {"a": "The log shows the suspect failed to clock out from the last ride at 00:15.", "b": "I had a technical issue and couldn’t clock out properly.", "label": "ok", "scenario": 1124}
-{"a": "Sara Demir's number called the gym at 01:05, and it matches the suspect’s number.", "b": "I don't know Sara well; she might have called me by mistake.", "label": "ok", "scenario": 1124}
 {"a": "Badge reader logs indicate you were in the restricted area on the 10th of June.", "b": "I was only there for a few minutes and had a legitimate reason to be there.", "label": "ok", "scenario": 1126}
 {"a": "Receipts from a nearby coffee shop match your signature and date back to the night of the incident.", "b": "I did buy coffee that night, but it was for a meeting, not personal reasons.", "label": "ok", "scenario": 1126}
 {"a": "Logs from the server room show you accessed sensitive files multiple times this week.", "b": "I was helping with a project, but I swear I haven’t been doing anything suspicious.", "label": "ok", "scenario": 1126}
@@ -2061,9 +2033,7 @@
 {"a": "Badge reader logs indicate you entered the restricted area wearing a blue shirt at 17:45.", "b": "I was just checking on the inventory; I didn't stay long.", "label": "ok", "scenario": 1167}
 {"a": "Sara Demir's phone records show a call between her and you at 01:05.", "b": "I don't know why we would talk at that hour; maybe it was a mistake.", "label": "ok", "scenario": 1167}
 {"a": "Logs show you accessed the finance department after hours at 22:15.", "b": "I needed to retrieve my belongings; I didn't do anything suspicious.", "label": "ok", "scenario": 1167}
-{"a": "Camera footage at the loading dock clearly shows a man in a blue shirt entering at 23:30.", "b": "I was in the driver's seat, I can assure you.", "label": "lie", "scenario": 1168}
 {"a": "The roster shows the suspect was supposed to be on night shift from 22:00 to 06:00.", "b": "I usually get a friend to cover for me when I need a break.", "label": "ok", "scenario": 1168}
-{"a": "Records show the suspect received a text message from Sara Demir at 01:05.", "b": "I don't know Sara well, so why would she send me a text?", "label": "ok", "scenario": 1168}
 {"a": "Receipts indicate the suspect purchased coffee from the cafe near the port at 23:00.", "b": "Yes, I was getting some coffee, but it doesn't have anything to do with the case.", "label": "ok", "scenario": 1168}
 {"a": "Badge reader logs show you entered the storage room at 21:50.", "b": "I couldn't have been in there, I was on the night shift and didn't leave the nurses' station.", "label": "lie", "scenario": 1171}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "There were a lot of people in the museum that night, I couldn't tell who that was.", "label": "ok", "scenario": 1171}
@@ -2080,7 +2050,6 @@
 {"a": "Receipts list you as the last person to handle a bag similar to the one used to steal the car.", "b": "I used it to package up leftover ingredients, but I had no idea it could be used for such things.", "label": "ok", "scenario": 1177}
 {"a": "Logs indicate you were the only one to enter the kitchen at 23:15.", "b": "I was in there because I wanted to check on the stove, but no one else was around.", "label": "ok", "scenario": 1177}
 {"a": "Phone records show you called your sister late at night.", "b": "I don't talk to her much; I was just checking on her since she's in the hospital.", "label": "ok", "scenario": 1177}
-{"a": "Badge reader logs show John entering the kitchen at 21:00.", "b": "Not sure what you mean, I was just in my office.", "label": "lie", "scenario": 1178}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I only work until 21:00, I couldn't have been there after that.", "label": "lie", "scenario": 1178}
 {"a": "Logs show a call from Sarah's number to the kitchen at 01:05.", "b": "I barely know Sarah, we were just acquaintances.", "label": "ok", "scenario": 1178}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I wasn't wearing a jacket tonight.", "label": "lie", "scenario": 1179}
@@ -2142,6 +2111,7 @@
 {"a": "The suspect's badge was swiped at 00:50 in the art gallery area.", "b": "That's when I was there, but nothing happened.", "label": "ok", "scenario": 1211}
 {"a": "Roster entries show the suspect scheduled to be on duty until 02:00.", "b": "It's possible I finished earlier, but I can't remember for sure.", "label": "ok", "scenario": 1211}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I was at home watching TV.", "label": "lie", "scenario": 1212}
+{"a": "Phone records show a call from Sara Demir's number at 01:05.", "b": "I don't know why my phone would have a call from her; I never talk to her.", "label": "lie", "scenario": 1212}
 {"a": "The log shows you delivered packages to Store X at 22:30 on Monday.", "b": "I didn't deliver packages today; I was working on deliveries on Tuesday.", "label": "lie", "scenario": 1212}
 {"a": "Badge reader logs show you were inside the gas station at 00:20.", "b": "I wasn't there; I was already back home by then.", "label": "lie", "scenario": 1212}
 {"a": "Security footage shows you wearing a red jacket at the loading dock.", "b": "I wear a lot of red jackets, maybe I had one on that day.", "label": "ok", "scenario": 1212}
@@ -2167,7 +2137,6 @@
 {"a": "Receipts from the cafeteria match your fingerprint, indicating you were there around midnight.", "b": "I went there for a late-night snack, no questions asked.", "label": "ok", "scenario": 1222}
 {"a": "Badge reader data confirms you entered the restricted area of the lab at 01:30.", "b": "That must be a mistake, I never had access to that part.", "label": "lie", "scenario": 1222}
 {"a": "Line #A-17 recorded a brief conversation with a known smuggler at 02:10.", "b": "Maybe someone else's phone was nearby, but it wasn't mine.", "label": "ok", "scenario": 1222}
-{"a": "Sara Demir called you at 01:05 from her number.", "b": "I don't know her well, she’s probably confused.", "label": "ok", "scenario": 1224}
 {"a": "Security footage shows you near the laundry room at 23:50.", "b": "I was checking the lights and they were flickering.", "label": "ok", "scenario": 1224}
 {"a": "Records show a call from Sara Demir’s line #A-17 at 01:05.", "b": "I didn’t get any calls that night.", "label": "lie", "scenario": 1225}
 {"a": "Phone records link your number to a call from the gas station manager at 22:30.", "b": "He might have called me by mistake.", "label": "ok", "scenario": 1225}
@@ -2196,7 +2165,6 @@
 {"a": "Records show you received a text from Alex Johnson asking about the security system at 02:45.", "b": "I don't know who he is, and I didn't receive any texts today.", "label": "lie", "scenario": 1233}
 {"a": "Log files indicate you accessed the server room at 03:15.", "b": "I have no idea what you're talking about; I was asleep.", "label": "lie", "scenario": 1233}
 {"a": "Witnesses reported seeing a man matching your description near the exit door at 05:00.", "b": "I could have been anywhere; I don't recall.", "label": "ok", "scenario": 1233}
-{"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I left work earlier than that, around 23:00.", "label": "lie", "scenario": 1236}
 {"a": "Badge reader logs show you entered the parking garage at 01:30.", "b": "I couldn't have been there because I was home asleep.", "label": "lie", "scenario": 1236}
 {"a": "Roster shows you were supposed to check the fire extinguishers at midnight.", "b": "I didn’t get that duty that night, someone else must have done it.", "label": "lie", "scenario": 1236}
 {"a": "Receipts show you bought gas for your car from a station near the nightclub around midnight.", "b": "I had to fill up my car while driving home.", "label": "ok", "scenario": 1236}
@@ -2303,7 +2271,6 @@
 {"a": "Receipts show a payment was made from your company card to a local restaurant at 00:50.", "b": "I paid for lunch earlier this week, not tonight.", "label": "lie", "scenario": 1275}
 {"a": "Cameras recorded a figure wearing a blue sweater near the farm gate at 01:30.", "b": "I wasn't near the farm gate that night; I finished early and went straight home.", "label": "lie", "scenario": 1275}
 {"a": "Camera 2 shows a man in a red jacket at the loading dock at 23:40.", "b": "I didn't go near the loading dock last night.", "label": "lie", "scenario": 1276}
-{"a": "Phone records show a call from Sara Demir asking you to meet her after your shift ended.", "b": "I didn't know Sara very well, we rarely talk.", "label": "ok", "scenario": 1276}
 {"a": "Camera 4 captures two figures walking near the loading bay at 23:50.", "b": "Maybe someone else was there, I couldn't tell who it was.", "label": "ok", "scenario": 1276}
 {"a": "Phone records confirm a text message exchange between you and John Smith on the day of the incident.", "b": "John and I sometimes chat, but it doesn't mean anything happened.", "label": "ok", "scenario": 1276}
 {"a": "Log shows you accessed the ECG machine at 23:55 on the night of the incident.", "b": "I couldn't have touched it; it was locked when I left.", "label": "lie", "scenario": 1279}
