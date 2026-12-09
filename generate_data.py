@@ -288,20 +288,27 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip", nargs="*", default=[], choices=[p for p, _ in LLM_PAIR_FILES],
                         help="leave out LLM pair files, e.g. --skip ev")
+    parser.add_argument("--template-share", type=float, default=1.0,
+                        help="fraction of template examples kept in TRAIN (0 = none, 1 = all); val/test unchanged")
     args = parser.parse_args()
+    if args.template_share < 1.0:
+        print(f"Keeping {args.template_share:.0%} of template examples in train")
     if args.skip:
         print(f"Leaving out: {', '.join(args.skip)}")
     loaded = [load_llm_pairs(prefix, path) for prefix, path in LLM_PAIR_FILES if prefix not in args.skip]
 
     for split in ["train", "val", "test"]:
         examples = balance(make_pairs(split, splits[split]))
+        if split == "train" and args.template_share < 1.0:
+            examples = balance(random.sample(examples, int(len(examples) * args.template_share)))
+        n_templates = len(examples)
         for llm in loaded:
             examples += balance(llm[split])
         random.shuffle(examples)
         save_jsonl(examples, os.path.join(out_dir, f"{split}.jsonl"))
 
         n_pos = sum(e["label"] for e in examples)
-        print(f"{split:5s}: {len(examples):6d} examples ({n_pos} contradictions)")
+        print(f"{split:5s}: {len(examples):6d} examples ({n_pos} contradictions, {n_templates} from templates)")
 
     print("\nSample:")
     for e in random.sample(examples, 5):
