@@ -87,7 +87,6 @@ def parse_numbers(command, limit):
 
 
 def parse_objection(command, n_claims, n_evidence):
-    """Returns ((kind, index), (kind, index)) with kind 'E' or 'C', evidence first."""
     refs = re.findall(r"\b([Ee]?)(\d+)\b", command.split(maxsplit=1)[1] if " " in command else "")
     if len(refs) != 2:
         return None, "Usage: /objection 2 5 (two claims) or /objection E2 5 (evidence vs claim)"
@@ -112,18 +111,22 @@ def label(ref):
     return f"E{idx}" if kind == "E" else f"[{idx}]"
 
 
-class Suspect:
-    def __init__(self, case):
+def half_dtype():
+    if torch.cuda.is_available() and torch.cuda.get_device_capability(0)[0] >= 8:
+        return torch.bfloat16
+    return torch.float16
+
+
+class LLM:
+    def __init__(self):
         model_id, gb = pick_suspect_model()
-        print(f"GPU memory: {gb:.0f} GB -> suspect model {model_id}")
+        print(f"GPU memory: {gb:.0f} GB -> model {model_id}")
         print("Loading, this takes 1-3 minutes ...")
         self.tok = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForCausalLM.from_pretrained(
-            model_id, torch_dtype=torch.bfloat16, device_map="auto")
+        self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=half_dtype(), device_map="auto")
         self.model.eval()
-        self.history = [{"role": "system", "content": case["persona"]}]
 
-    def _generate(self, messages, temperature, max_new_tokens):
+    def generate(self, messages, temperature, max_new_tokens):
         inputs = self.tok.apply_chat_template(
             messages, add_generation_prompt=True, return_tensors="pt", return_dict=True
         ).to(self.model.device)
@@ -133,6 +136,15 @@ class Suspect:
                 do_sample=temperature > 0, temperature=temperature if temperature > 0 else None,
                 top_p=None, top_k=None)
         return self.tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+
+
+class Suspect:
+    def __init__(self, case, llm):
+        self.llm = llm
+        self.history = [{"role": "system", "content": case["persona"]}]
+
+    def _generate(self, messages, temperature, max_new_tokens):
+        return self.llm.generate(messages, temperature, max_new_tokens)
 
     def say(self, message, max_new_tokens=150):
         self.history.append({"role": "user", "content": message})
@@ -149,7 +161,6 @@ class Suspect:
         return reply
 
     def standalone(self, context, sentences):
-        """Rewrite sentences so they make sense without the conversation. Falls back to the originals."""
         if not sentences:
             return []
         prompt = REWRITE_PROMPT.format(
@@ -203,13 +214,15 @@ def ask_feedback(a, b, p, verdict):
 
 
 class Game:
-    def __init__(self, case):
+    def __init__(self, case, llm, detector):
         self.case = case
         self.name = case["name"]
         self.evidence = list(case.get("evidence", []))
         self.connections = [dict(c) for c in case.get("connections", [])]
-        self.suspect = Suspect(case)
-        self.detector = Detector()
+        self.strikes_to_win = case.get("strikes_to_win", STRIKES_TO_WIN)
+        self.mistakes_to_lose = case.get("mistakes_to_lose", MISTAKES_TO_LOSE)
+        self.suspect = Suspect(case, llm)
+        self.detector = detector
         self.claims = []
         self.context = []
         self.strikes = 0
@@ -275,7 +288,6 @@ class Game:
         return None
 
     def object(self, command):
-        """Returns True when the game is over."""
         pair, error = parse_objection(command, len(self.claims), len(self.evidence))
         if error:
             print(f"  {error}")
@@ -292,12 +304,12 @@ class Game:
         if verdict:
             self.strikes += 1
             self.caught.add(pair)
-            print(f"  OBJECTION SUSTAINED ({p:.2f}). Strikes: {self.strikes}/{STRIKES_TO_WIN}")
+            print(f"  OBJECTION SUSTAINED ({p:.2f}). Strikes: {self.strikes}/{self.strikes_to_win}")
             note = (f"[Narrator: the detective caught a contradiction between \"{a_shown}\" and \"{b_shown}\". "
                     f"React to being caught: get defensive and try to explain it away.]")
         else:
             self.mistakes += 1
-            print(f"  OBJECTION OVERRULED ({p:.2f}). Wrong objections: {self.mistakes}/{MISTAKES_TO_LOSE}")
+            print(f"  OBJECTION OVERRULED ({p:.2f}). Wrong objections: {self.mistakes}/{self.mistakes_to_lose}")
             note = (f"[Narrator: the detective wrongly accused you of a contradiction between \"{a_shown}\" "
                     f"and \"{b_shown}\". Act relieved and smug.]")
 
@@ -305,14 +317,14 @@ class Game:
              "evidence": pair[0][0] == "E", "score": round(p, 3), "sustained": verdict})
         ask_feedback(a, b, p, verdict)
 
-        if self.strikes >= STRIKES_TO_WIN:
+        if self.strikes >= self.strikes_to_win:
             note = (f"[Narrator: you are broken. Confess now, in character, in 3 to 5 sentences. "
                     f"Speak only the words you say out loud, no brackets or stage directions. "
                     f"Tell exactly this truth and nothing invented: {self.case['truth']}]")
             print(f"\n{self.name}: {self.suspect.say(note, max_new_tokens=300)}")
             print("\n*** CASE CLOSED. You broke the suspect. ***")
             return True
-        if self.mistakes >= MISTAKES_TO_LOSE:
+        if self.mistakes >= self.mistakes_to_lose:
             note = "[Narrator: the detective has run out of credibility. Your lawyer arrives and you leave. Say one last line.]"
             print(f"\n{self.name}: {self.suspect.say(note)}")
             print("\n*** CASE LOST. The suspect walks free. ***")
@@ -334,8 +346,8 @@ class Game:
         print("  /objection 2 5       claim 2 and claim 5 contradict each other")
         print("  /objection E3 5      evidence E3 contradicts claim 5")
         print("  /quit                stop")
-        print(f"Catch {STRIKES_TO_WIN} contradictions to break him. "
-              f"{MISTAKES_TO_LOSE} wrong objections and he walks.")
+        print(f"Catch {self.strikes_to_win} contradictions to break {self.name}. "
+              f"{self.mistakes_to_lose} wrong objections and {self.name} walks free.")
         print("Claims are shown rewritten so they make sense on their own: that is what the referee reads.\n")
 
     def run(self):
@@ -365,9 +377,46 @@ class Game:
         log({"type": "game_end", "strikes": self.strikes, "mistakes": self.mistakes, "claims": self.claims})
 
 
+def choose_case(llm, detector):
+    print("\n=== INTERROGATION ROOM ===")
+    print("  1. The Mersin port case (Mert)")
+    print("  2. New case: easy")
+    print("  3. New case: medium")
+    print("  4. New case: hard")
+    print("  5. Replay a generated case")
+    while True:
+        choice = input("Choose 1-5: ").strip()
+        if choice == "1":
+            return load_case(os.path.join("cases", "mert.json"))
+        if choice in ("2", "3", "4"):
+            from generate_case import generate_case, CaseError
+            difficulty = {"2": "easy", "3": "medium", "4": "hard"}[choice]
+            try:
+                case, _ = generate_case(llm, detector, difficulty, threshold=THRESHOLD)
+                return case
+            except CaseError as e:
+                print(f"  {e}. Try again, or pick another option.")
+        if choice == "5":
+            folder = os.path.join("cases", "generated")
+            files = sorted(os.listdir(folder)) if os.path.isdir(folder) else []
+            if not files:
+                print("  No generated cases yet.")
+                continue
+            for n, f in enumerate(files, 1):
+                print(f"    {n}. {f}")
+            pick = input("  Which one? ").strip()
+            if pick.isdigit() and 1 <= int(pick) <= len(files):
+                return load_case(os.path.join(folder, files[int(pick) - 1]))
+
+
 def main():
-    case = load_case(sys.argv[1] if len(sys.argv) > 1 else os.path.join("cases", "mert.json"))
-    Game(case).run()
+    llm = LLM()
+    detector = Detector()
+    if len(sys.argv) > 1:
+        case = load_case(sys.argv[1])
+    else:
+        case = choose_case(llm, detector)
+    Game(case, llm, detector).run()
 
 
 if __name__ == "__main__":
