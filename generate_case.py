@@ -111,6 +111,20 @@ Return this JSON:
 Rules:
 {safety}"""
 
+CONNECTIONS_PROMPT = """You are designing a detective game. The hidden truth:
+{truth}
+
+The evidence, numbered:
+{listing}
+
+Find {n} pairs of evidence that only reveal something when put together. For each pair write the conclusion.
+
+Return this JSON, with the two evidence NUMBERS from the list above:
+{{"connections": [{{"evidence": [1, 2], "name": "Connection: short title", "detail": "what the two pieces prove together, one sentence", "fact": "the same conclusion as one sentence in the suspect's first person"}}]}}
+
+Rules:
+{safety}"""
+
 COVER_PROMPT = """You are designing a detective interrogation game.
 
 The hidden truth:
@@ -199,16 +213,52 @@ def make_evidence(llm, secret, cfg):
         require(e, ["name", "detail", "fact"], f"evidence E{i}")
         e["red_herring"] = bool(e.get("red_herring"))
 
-    real = {i for i, e in enumerate(evidence, 1) if not e["red_herring"]}
-    valid = []
-    for c in connections:
-        pair = c.get("evidence", [])
-        if (len(pair) == 2 and all(isinstance(n, int) for n in pair) and pair[0] != pair[1]
-                and set(pair) <= real and all(c.get(k) for k in ("name", "detail", "fact"))):
-            valid.append({"evidence": pair, "name": c["name"], "detail": c["detail"], "fact": c["fact"]})
+    valid = parse_connections(connections, evidence)
+    if not valid:
+        print("    no usable connections in the first answer, asking for them separately")
+        valid = make_connections(llm, secret, evidence, cfg)
     if not valid:
         raise CaseError("no usable connections")
     return evidence, valid
+
+
+def to_index(value, n):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    m = re.search(r"\d+", str(value))
+    return int(m.group()) if m else None
+
+
+def parse_connections(connections, evidence):
+    n = len(evidence)
+    real = {i for i, e in enumerate(evidence, 1) if not e["red_herring"]}
+    raw = []
+    for c in connections if isinstance(connections, list) else []:
+        if not isinstance(c, dict) or not all(c.get(k) for k in ("detail", "fact")):
+            continue
+        refs = c.get("evidence") or c.get("pieces") or []
+        pair = [to_index(v, n) for v in refs][:2] if isinstance(refs, list) else []
+        if len(pair) == 2 and None not in pair:
+            raw.append((pair, c))
+    if raw and all(0 <= i < n for pair, _ in raw for i in pair) and any(0 in pair for pair, _ in raw):
+        raw = [([i + 1 for i in pair], c) for pair, c in raw]
+    valid = []
+    for pair, c in raw:
+        if pair[0] != pair[1] and set(pair) <= real:
+            name = c.get("name") or "Connection"
+            if not name.lower().startswith("connection"):
+                name = f"Connection: {name}"
+            valid.append({"evidence": pair, "name": name, "detail": c["detail"], "fact": c["fact"]})
+    return valid
+
+
+def make_connections(llm, secret, evidence, cfg):
+    listing = "\n".join(f"{i}. {e['name']}: {e['detail']}" for i, e in enumerate(evidence, 1) if not e["red_herring"])
+    data = ask_json(llm, CONNECTIONS_PROMPT.format(
+        truth=secret["truth"], listing=listing, n=cfg["connections"], safety=SAFETY_RULES), temperature=0.5)
+    return parse_connections(data.get("connections", []), evidence)
 
 
 def make_cover(llm, secret, evidence, connections, cfg):

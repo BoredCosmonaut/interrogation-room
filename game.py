@@ -5,7 +5,7 @@ import sys
 from datetime import datetime
 
 import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSequenceClassification
+from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSequenceClassification, BitsAndBytesConfig
 
 DETECTOR_DIR = "checkpoints/detector"
 LOG_PATH = os.path.join("data", "playlog.jsonl")
@@ -39,8 +39,12 @@ Answer with exactly {n} lines, numbered the same way, and nothing else."""
 def pick_suspect_model():
     gb = torch.cuda.get_device_properties(0).total_memory / 1e9 if torch.cuda.is_available() else 0
     if gb >= 20:
-        return "Qwen/Qwen2.5-7B-Instruct", gb
-    return "Qwen/Qwen2.5-3B-Instruct", gb
+        return "Qwen/Qwen2.5-7B-Instruct", False, gb
+    try:
+        import bitsandbytes
+        return "Qwen/Qwen2.5-7B-Instruct", True, gb
+    except ImportError:
+        return "Qwen/Qwen2.5-3B-Instruct", False, gb
 
 
 def load_case(path):
@@ -119,11 +123,17 @@ def half_dtype():
 
 class LLM:
     def __init__(self):
-        model_id, gb = pick_suspect_model()
-        print(f"GPU memory: {gb:.0f} GB -> model {model_id}")
+        model_id, four_bit, gb = pick_suspect_model()
+        print(f"GPU memory: {gb:.0f} GB -> model {model_id}{' in 4-bit' if four_bit else ''}")
+        if gb < 20 and not four_bit:
+            print("  (run !pip install bitsandbytes to use the better 7B model on this GPU)")
         print("Loading, this takes 1-3 minutes ...")
         self.tok = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=half_dtype(), device_map="auto")
+        if four_bit:
+            quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=half_dtype())
+            self.model = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=quant, device_map="auto")
+        else:
+            self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=half_dtype(), device_map="auto")
         self.model.eval()
 
     def generate(self, messages, temperature, max_new_tokens):
